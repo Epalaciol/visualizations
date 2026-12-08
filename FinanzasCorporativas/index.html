@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estructura de capital: M&amp;M, Harris-Pringle y Miles-Ezzell</title>
+<meta name="description" content="Guía de estudio: fórmulas del WACC, costo del patrimonio, escudo fiscal y betas según M&M, Harris y Pringle y Miles y Ezzell, con explicación y calculadora.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --card:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e3e1da;
+  --accent:#1f5fa8; --accent-soft:#e8f0fa; --warn:#9a3b10; --warn-soft:#fdf0e8;
+  --ok:#1f7a4d; --ok-soft:#e7f5ee;
+  --mm:#7a3fb0; --hp:#1f7a4d; --me:#c06a00; --nt:#6b7280;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14171d; --card:#1c2029; --ink:#e6e8ee; --muted:#9aa3b5; --line:#2c3240;
+    --accent:#7fb0ef; --accent-soft:#1d2a3d; --warn:#f0a77a; --warn-soft:#33241b;
+    --ok:#6fd1a0; --ok-soft:#183026;
+    --mm:#c39af0; --hp:#6fd1a0; --me:#f3b25c; --nt:#9aa3b5;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header.hero{padding:56px 20px 32px;border-bottom:1px solid var(--line)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.hero .wrap{padding:0}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:.3em 0 .4em}
+.lede{color:var(--muted);font-size:18px;max-width:680px;margin:0}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;font-size:14px;color:var(--muted);text-decoration:none;padding:5px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
+section{padding:44px 0 8px;scroll-margin-top:56px}
+h2{font-size:28px;line-height:1.2;margin:0 0 .6em}
+h2 .n{color:var(--accent);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.6em 0 .5em}
+p{margin:.7em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:18px 0}
+.key{border-left:4px solid var(--accent);background:var(--accent-soft)}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.ok{border-left:4px solid var(--ok);background:var(--ok-soft)}
+.card > :first-child{margin-top:0}.card > :last-child{margin-bottom:0}
+.label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:4px}
+.formula{overflow-x:auto;padding:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;color:#fff}
+.t-mm{background:var(--mm)}.t-hp{background:var(--hp)}.t-me{background:var(--me)}.t-nt{background:var(--nt)}
+@media (prefers-color-scheme: dark){.tag{color:#14171d}}
+ol.steps{padding-left:1.3em}ol.steps li{margin:.35em 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 6px}
+.calc label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);font-weight:600;gap:4px}
+.calc input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.calc input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.small{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 48px;color:var(--muted);font-size:14px}
+a{color:var(--accent)}
+.katex{font-size:1.08em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Finanzas Corporativas · Guía de estudio</div>
+    <h1>Estructura de capital: M&amp;M, Harris&nbsp;y&nbsp;Pringle y Miles&nbsp;y&nbsp;Ezzell</h1>
+    <p class="lede">Fórmulas del WACC, el costo del patrimonio, el escudo fiscal y las betas en cada política de deuda, explicadas paso a paso, con ejemplos, errores frecuentes y una calculadora para comprobar ejercicios.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contenido">
+  <div class="wrap">
+    <a href="#notacion">Notación</a>
+    <a href="#idea">Idea central</a>
+    <a href="#mm58">M&amp;M sin impuestos</a>
+    <a href="#escudo">Escudo fiscal</a>
+    <a href="#modelos">Los tres modelos</a>
+    <a href="#resumen">Resumen de fórmulas</a>
+    <a href="#crecimiento">FCFF y crecimiento</a>
+    <a href="#betas">Betas</a>
+    <a href="#tradeoff">Trade-off</a>
+    <a href="#errores">Errores frecuentes</a>
+    <a href="#calculadora">Calculadora</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="notacion">
+  <h2><span class="n">1</span>Notación</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Símbolo</th><th>Qué es</th></tr>
+    <tr><td>\(r_U\)</td><td>Rentabilidad exigida al negocio <b>sin deuda</b>. Mide solo el riesgo operativo.</td></tr>
+    <tr><td>\(r_D\)</td><td>Tasa de interés de la deuda.</td></tr>
+    <tr><td>\(r_E\)</td><td>Rentabilidad que exigen los accionistas (costo del patrimonio).</td></tr>
+    <tr><td>\(T\)</td><td>Tasa de impuesto corporativo.</td></tr>
+    <tr><td>\(D,\ E,\ V\)</td><td>Deuda, patrimonio y valor de la empresa: \(V = D + E\).</td></tr>
+    <tr><td>\(V_U,\ V_L\)</td><td>Valor de la empresa sin deuda y con deuda.</td></tr>
+    <tr><td>\(L\)</td><td>Proporción de deuda sobre valor: \(L = D/V\). <b>No es D/E.</b></td></tr>
+    <tr><td>\(F\)</td><td>FCFF (flujo de caja libre de la empresa) del próximo año.</td></tr>
+    <tr><td>\(g\)</td><td>Crecimiento anual esperado del flujo.</td></tr>
+    <tr><td>\(BTD\)</td><td>Beneficio tributario de la deuda (ahorro de impuestos de cada año): \(BTD = T\,r_D\,D\).</td></tr>
+    <tr><td>\(V_{tax}\)</td><td>Valor presente de todos los ahorros de impuestos (valor del escudo fiscal).</td></tr>
+  </table></div>
+  <div class="card warn">
+    <div class="label">Conversión que se olvida</div>
+    Si te dan \(D/E\) y la fórmula pide \(L\): \(\;L = \dfrac{D/E}{1 + D/E}\). Ejemplo: \(D/E = 0{,}25 \Rightarrow L = 0{,}25/1{,}25 = 20\%\).
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="idea">
+  <h2><span class="n">2</span>La idea central</h2>
+  <p>Todo el tema responde una pregunta: <b>¿cambia el valor de una empresa según cómo se financie?</b></p>
+  <div class="grid2">
+    <div class="card"><div class="label">Sin impuestos</div>No cambia. Repartir una pizza entre más personas no la agranda: \(V_L = V_U\).</div>
+    <div class="card"><div class="label">Con impuestos</div>Sí cambia, porque los intereses son deducibles y la empresa paga menos impuestos. Ese ahorro es el <b>escudo fiscal</b>.</div>
+  </div>
+  <div class="card key">
+    <div class="label">La clave de los tres modelos</div>
+    <p>M&amp;M, Harris y Pringle y Miles y Ezzell <b>solo se diferencian en qué tan seguro es el escudo fiscal</b> y, por lo tanto, en <b>con qué tasa se trae a valor presente</b>. Todo lo demás (WACC, \(r_E\), betas) se deriva de eso.</p>
+    <p>Un ahorro más seguro se descuenta a una tasa menor y vale más. Por eso el orden siempre es:</p>
+    <div class="formula">$$V_L^{\,M\&M} \;>\; V_L^{\,ME} \;>\; V_L^{\,HP} \;>\; V_U$$</div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="mm58">
+  <h2><span class="n">3</span>M&amp;M sin impuestos (1958)</h2>
+  <h3>Proposición I: la financiación no cambia el valor</h3>
+  <div class="formula">$$V_L = V_U$$</div>
+  <div class="formula">$$WACC = r_U$$</div>
+  <p>Se demuestra por arbitraje: comprar acciones de la empresa endeudada es lo mismo que comprar acciones de la empresa sin deuda y pedir prestado uno mismo. Si dan el mismo flujo, deben costar lo mismo.</p>
+
+  <h3>Proposición II: el costo del patrimonio sube con la deuda</h3>
+  <div class="formula">$$r_E = r_U + (r_U - r_D)\,\frac{D}{E}$$</div>
+  <div class="card">
+    <div class="label">¿Por qué se divide por E y no por V?</div>
+    <p>\(r_E\) mide cuánto gana el accionista <b>por cada peso que él puso</b>. La fórmula sale de:</p>
+    <div class="formula">$$r_E\,E = \underbrace{r_U\,E}_{\text{lo que rinde tu plata}} + \underbrace{(r_U - r_D)\,D}_{\text{lo que ganas con la plata prestada}}$$</div>
+    <p><b>Ejemplo:</b> pones \(E=100\), pides prestados \(D=50\) al 6 % e inviertes 150 en un negocio que rinde 12 %. El negocio da 18, pagas 3 de intereses y te quedan 15, o sea 15 % sobre tus 100. Con la fórmula: \(12\% + 6\% \times 0{,}5 = 15\%\). ✓</p>
+  </div>
+  <div class="card key">
+    <b>¿Por qué el WACC no baja si la deuda es más barata?</b> Porque el accionista asume más riesgo y su \(r_E\) sube justo lo necesario para compensar. Con los datos del ejemplo: \(\tfrac{2}{3}\times 15\% + \tfrac{1}{3}\times 6\% = 12\% = r_U\).
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="escudo">
+  <h2><span class="n">4</span>El escudo fiscal</h2>
+  <p>Es el ahorro de impuestos que se obtiene por pagar intereses. Ejemplo con EBIT = 120, D = 300, \(r_D\) = 6 %, T = 35 %:</p>
+  <div class="tablewrap"><table>
+    <tr><th></th><th class="num">Sin deuda</th><th class="num">Con deuda</th></tr>
+    <tr><td>EBIT</td><td class="num">120</td><td class="num">120</td></tr>
+    <tr><td>Intereses</td><td class="num">0</td><td class="num">18</td></tr>
+    <tr><td>Base gravable</td><td class="num">120</td><td class="num">102</td></tr>
+    <tr><td>Impuesto (35 %)</td><td class="num">42</td><td class="num">35,7</td></tr>
+  </table></div>
+  <div class="formula">$$BTD = T\,r_D\,D = 0{,}35 \times 0{,}06 \times 300 = 6{,}3 \text{ por año}$$</div>
+  <p>La pregunta clave es <b>cuánto vale hoy</b> ese ahorro de todos los años. La respuesta depende de la política de deuda, que es lo que distingue a cada modelo.</p>
+</section>
+
+<!-- 5 -->
+<section id="modelos">
+  <h2><span class="n">5</span>Los tres modelos</h2>
+
+  <h3><span class="tag t-mm">M&amp;M 1963</span> Deuda fija para siempre</h3>
+  <p>La empresa debe siempre la misma cantidad de pesos. El ahorro es tan seguro como los intereses, así que se descuenta a \(r_D\). La \(r_D\) se cancela:</p>
+  <div class="formula">$$V_{tax} = \frac{T\,r_D\,D}{r_D} = T\,D$$</div>
+  <div class="formula">$$V_L = V_U + T\,D$$</div>
+  <div class="formula">$$WACC = r_U\,(1 - T\,L)$$</div>
+  <div class="formula">$$r_E = r_U + (r_U - r_D)(1 - T)\frac{D}{E}$$</div>
+  <div class="card ok">Con deuda fija, \(V_{tax} = T\cdot D\) <b>no depende de \(r_U\) ni de \(r_D\)</b>. Ejemplo: D = 500, T = 25 % → \(V_{tax}\) = 125.</div>
+
+  <h3><span class="tag t-hp">Harris y Pringle 1985</span> D/V constante, ajuste continuo</h3>
+  <p>La deuda se ajusta todo el tiempo para mantener la proporción \(L\). Si la empresa vale más, se endeuda más, y si vale menos, paga deuda. El ahorro depende del valor futuro, tiene el riesgo del negocio y se descuenta a \(r_U\):</p>
+  <div class="formula">$$V_{tax} = \frac{T\,r_D\,D}{r_U}$$</div>
+  <div class="formula">$$WACC_{HP} = r_U - T\,r_D\,L$$</div>
+  <div class="formula">$$r_E = r_U + (r_U - r_D)\frac{D}{E}$$</div>
+  <div class="card">En HP, \(r_E\) tiene <b>la misma fórmula que sin impuestos</b>, pero el escudo sí crea valor. Ese valor aparece en el WACC, no en \(r_E\).</div>
+
+  <h3><span class="tag t-me">Miles y Ezzell 1980</span> D/V constante, ajuste una vez al año</h3>
+  <p>La deuda se ajusta al inicio de cada año. El ahorro del <b>primer año</b> ya se conoce (depende de \(D_0\)) y se descuenta a \(r_D\). Los siguientes tienen riesgo operativo hasta el año anterior y se descuentan a \(r_U\). El resultado es el de HP multiplicado por un factor:</p>
+  <div class="formula">$$V_{tax}^{ME} = \frac{T\,r_D\,D_0}{r_U}\cdot\frac{1+r_U}{1+r_D}$$</div>
+  <div class="formula">$$WACC_{ME} = r_U - T\,r_D\,L\,\frac{1+r_U}{1+r_D}$$</div>
+  <div class="formula">$$r_E = r_U + (r_U - r_D)\frac{D}{E}\left[1 - \frac{T\,r_D}{1+r_D}\right]$$</div>
+  <div class="card warn"><b>Regla de memoria:</b> Miles y Ezzell = Harris y Pringle × \(\dfrac{1+r_U}{1+r_D}\). Si te piden M&amp;E y te da exactamente el número de HP, te faltó multiplicar por el factor.</div>
+</section>
+
+<!-- 6 -->
+<section id="resumen">
+  <h2><span class="n">6</span>Resumen de fórmulas</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Modelo</th><th>Política de deuda</th><th>Tasa del escudo</th><th>\(V_{tax}\)</th><th>WACC</th></tr>
+    <tr><td><span class="tag t-nt">Sin impuestos</span></td><td>Cualquiera</td><td>—</td><td>0</td><td>\(r_U\)</td></tr>
+    <tr><td><span class="tag t-mm">M&amp;M</span></td><td>Deuda fija en pesos</td><td>\(r_D\)</td><td>\(T D\)</td><td>\(r_U(1-TL)\)</td></tr>
+    <tr><td><span class="tag t-hp">HP</span></td><td>D/V fijo, ajuste continuo</td><td>\(r_U\)</td><td>\(\dfrac{T r_D D}{r_U}\)</td><td>\(r_U - T r_D L\)</td></tr>
+    <tr><td><span class="tag t-me">M&amp;E</span></td><td>D/V fijo, ajuste anual</td><td>\(r_D\) el 1.er año, luego \(r_U\)</td><td>\(\dfrac{T r_D D_0}{r_U}\cdot\dfrac{1+r_U}{1+r_D}\)</td><td>\(r_U - T r_D L\,\dfrac{1+r_U}{1+r_D}\)</td></tr>
+  </table></div>
+
+  <h3>Una sola fórmula para \(r_E\): el factor \(\varphi\)</h3>
+  <div class="formula">$$r_E = r_U + (r_U - r_D)\,\frac{D}{E}\,\varphi$$</div>
+  <div class="tablewrap"><table>
+    <tr><th>Modelo</th><th>\(\varphi\)</th></tr>
+    <tr><td>Sin impuestos y <span class="tag t-hp">HP</span></td><td>\(1\)</td></tr>
+    <tr><td><span class="tag t-mm">M&amp;M</span> con impuestos (Hamada)</td><td>\(1 - T\)</td></tr>
+    <tr><td><span class="tag t-me">M&amp;E</span></td><td>\(1 - \dfrac{T\,r_D}{1 + r_D}\)</td></tr>
+  </table></div>
+
+  <h3>Fórmulas que valen en todos los modelos</h3>
+  <div class="formula">$$WACC = \frac{E}{V}\,r_E + \frac{D}{V}\,r_D\,(1-T)$$</div>
+  <div class="formula">$$V_L = \frac{F}{WACC - g}$$</div>
+
+  <h3>¿Por qué los WACC son distintos?</h3>
+  <p>El FCFF se calcula <b>como si no hubiera deuda</b>, así que no trae el ahorro de impuestos. Para que el valor sí lo refleje, el ahorro se mete <b>bajando la tasa</b>. Todas las fórmulas son "\(r_U\) menos algo", donde ese algo es el ahorro anual por peso de valor (\(T r_D L\)) multiplicado por qué tan seguro es:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Modelo</th><th>Factor sobre \(T r_D L\)</th><th class="num">WACC*</th><th class="num">\(V_L\)*</th></tr>
+    <tr><td>Sin impuestos</td><td>0 (no hay ahorro)</td><td class="num">12,00 %</td><td class="num">833,33</td></tr>
+    <tr><td><span class="tag t-hp">HP</span></td><td>1</td><td class="num">11,16 %</td><td class="num">896,06</td></tr>
+    <tr><td><span class="tag t-me">M&amp;E</span></td><td>\((1+r_U)/(1+r_D) = 1{,}057\)</td><td class="num">11,11 %</td><td class="num">899,89</td></tr>
+    <tr><td><span class="tag t-mm">M&amp;M</span></td><td>\(r_U/r_D = 2\)</td><td class="num">10,32 %</td><td class="num">968,99</td></tr>
+  </table></div>
+  <p class="small">* F = 100, \(r_U\) = 12 %, \(r_D\) = 6 %, T = 35 %, L = 40 %, g = 0. Son los datos del laboratorio comparativo de la nota de clase.</p>
+</section>
+
+<!-- 7 -->
+<section id="crecimiento">
+  <h2><span class="n">7</span>FCFF y crecimiento</h2>
+  <h3>¿Qué es el FCFF?</h3>
+  <p>El <b>flujo de caja libre de la empresa</b> (<i>Free Cash Flow to the Firm</i>) es la caja que deja la operación para <b>todos</b> los financiadores, accionistas y bancos. Se calcula después de impuestos, <b>como si no hubiera deuda</b>, y después de reinversiones:</p>
+  <div class="formula">$$FCFF = EBIT\,(1-T) + \text{depreciación} - \text{inversión en activos} - \Delta\,\text{capital de trabajo}$$</div>
+  <p>Sin reinversión neta, \(FCFF = EBIT\,(1-T)\).</p>
+
+  <h3>Perpetuidad con crecimiento (Gordon)</h3>
+  <p>Si el flujo crece a una tasa \(g\) cada año (100, 103, 106,09…), su valor hoy es:</p>
+  <div class="formula">$$\text{Valor} = \frac{\text{Flujo del próximo año}}{\text{tasa} - g}$$</div>
+
+  <h3>HP y M&amp;E: el WACC no cambia con el crecimiento</h3>
+  <p>La deuda es un porcentaje del valor. Si la empresa crece, la deuda y el escudo crecen al mismo ritmo, así que se usa <b>el mismo WACC</b> y la \(g\) solo aparece al final:</p>
+  <div class="formula">$$V_L = \frac{F}{WACC - g}$$</div>
+  <div class="card">
+    <div class="label">Ejemplo resuelto</div>
+    F = 100, g = 2 %, \(r_U\) = 12 %, \(r_D\) = 6 %, T = 35 %, L = 30 %.
+    <ol class="steps">
+      <li>\(T r_D L = 0{,}35 \times 0{,}06 \times 0{,}30 = 0{,}63\%\)</li>
+      <li><b>HP:</b> WACC = 12 % − 0,63 % = 11,37 %, y \(V_L = 100/(0{,}1137 - 0{,}02) = 1.067{,}24\)</li>
+      <li><b>M&amp;E:</b> 0,63 % × 1,12/1,06 = 0,6657 %. WACC = 11,3343 %, y \(V_L = 100/(0{,}113343 - 0{,}02) = 1.071{,}31\)</li>
+    </ol>
+  </div>
+
+  <h3>M&amp;M con crecimiento: valorar por partes (APV)</h3>
+  <p>Con deuda fija, el escudo <b>no crece</b>, así que no sirve un WACC constante. Se valora cada parte por separado:</p>
+  <div class="formula">$$V_L = \underbrace{\frac{F}{r_U - g}}_{V_U} + \underbrace{T\,D}_{V_{tax}}$$</div>
+  <div class="card warn">Ejemplo: F = 60, \(r_U\) = 10 %, g = 2 %, D = 300 fija, T = 30 %. \(V_U\) = 60/0,08 = 750 y el escudo vale 0,30 × 300 = 90, así que <b>\(V_L\) = 840</b>. Si respondes 750, olvidaste sumar el escudo.</div>
+</section>
+
+<!-- 8 -->
+<section id="betas">
+  <h2><span class="n">8</span>Betas: desapalancar y reapalancar</h2>
+  <p>Si se reemplaza cada rentabilidad por el CAPM (\(r_i = r_f + \beta_i \cdot MRP\)) en la fórmula general de \(r_E\), se obtiene la misma estructura con betas:</p>
+  <div class="formula">$$\textbf{Reapalancar:}\quad \beta_E = \beta_U + (\beta_U - \beta_D)\,\frac{D}{E}\,\varphi$$</div>
+  <div class="formula">$$\textbf{Desapalancar:}\quad \beta_U = \frac{\beta_E + \beta_D\,\frac{D}{E}\,\varphi}{1 + \frac{D}{E}\,\varphi}$$</div>
+  <p>Si \(\beta_D = 0\), quedan más simples: \(\beta_U = \beta_E/(1 + \tfrac{D}{E}\varphi)\) y \(\beta_E = \beta_U(1 + \tfrac{D}{E}\varphi)\).</p>
+  <div class="card key">
+    <div class="label">Procedimiento con comparables</div>
+    <ol class="steps">
+      <li>Toma la \(\beta_E\) observada y el \(D/E\) de la comparable.</li>
+      <li>Elige el \(\varphi\) según la <b>política de deuda</b>: 1 para HP, \(1-T\) para Hamada y \(1 - T r_D/(1+r_D)\) para M&amp;E.</li>
+      <li>Desapalanca para obtener \(\beta_U\), la beta del negocio.</li>
+      <li>Reapalanca con el \(D/E\) de tu empresa <b>usando el mismo \(\varphi\)</b>.</li>
+      <li>Aplica el CAPM para obtener \(r_E\) y luego calcula el WACC.</li>
+    </ol>
+  </div>
+  <div class="card warn">Mezclar modelos (desapalancar con uno y reapalancar con otro) da resultados inconsistentes. Usar Hamada cuando la empresa rebalancea cada año hacia un D/V objetivo también es inconsistente: en ese caso corresponde el \(\varphi\) de M&amp;E.</div>
+</section>
+
+<!-- 9 -->
+<section id="tradeoff">
+  <h2><span class="n">9</span>Trade-off: la deuda óptima</h2>
+  <p>Si la deuda solo trajera ahorro, convendría endeudarse sin límite. Pero también trae <b>costos de dificultades financieras</b> \(C(D)\): abogados, clientes y proveedores que se van, buenos proyectos que se dejan de hacer, activos vendidos baratos. <b>No es el costo de la deuda</b>, que es \(r_D\).</p>
+  <div class="formula">$$V_L(D) = V_U + T\,D - C(D)$$</div>
+  <p>En el óptimo, lo que agrega un peso más de deuda (\(T\)) es igual a lo que cuesta (\(C'(D)\)):</p>
+  <div class="formula">$$V_L'(D) = T - C'(D) = 0 \;\Rightarrow\; C'(D^*) = T$$</div>
+
+  <h3>El caso de la nota: costo cuadrático</h3>
+  <p>La nota supone una forma que es casi cero con poca deuda y crece cada vez más rápido. Es un supuesto para ilustrar, no un resultado teórico:</p>
+  <div class="formula">$$C(D) = \frac{k}{2}\cdot\frac{D^2}{V_U} $$</div>
+  <div class="formula">$$C'(D) = k\,\frac{D}{V_U} $$</div>
+  <div class="formula">$$D^* = \frac{T\,V_U}{k}$$</div>
+  <ul>
+    <li><b>\(k\)</b> mide la intensidad de los costos de quiebra. Es bajo en empresas con activos tangibles y alto en tecnología o servicios.</li>
+    <li><b>\(T\)</b> aparece en \(D^*\) porque es el beneficio de cada peso de deuda. Si sube el impuesto, conviene más deuda; si sube \(k\), conviene menos.</li>
+  </ul>
+  <div class="card">
+    <div class="label">Ejemplo</div>
+    \(V_U\) = 2.000, T = 30 %, k = 0,6. Deuda óptima: \(D^*\) = 0,30 × 2.000 / 0,6 = 1.000.<br>
+    Valor con D = 600: \(2.000 + 0{,}30\times600 - 0{,}3\times600^2/2.000 = 2.000 + 180 - 54 = \mathbf{2.126}\).
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="errores">
+  <h2><span class="n">10</span>Errores frecuentes</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Error</th><th>Señal</th><th>Corrección</th></tr>
+    <tr><td>Pensar que el escudo de M&amp;M depende de \(r_U\) o \(r_D\)</td><td>Buscas una tasa que no hace falta</td><td>Con deuda fija, \(V_{tax} = T\cdot D\)</td></tr>
+    <tr><td>Calcular M&amp;E igual que HP</td><td>Tu número es exactamente el de HP</td><td>Multiplica por \((1+r_U)/(1+r_D)\)</td></tr>
+    <tr><td>Olvidar sumar el escudo en M&amp;M con crecimiento</td><td>Tu respuesta es \(V_U\)</td><td>\(V_L = F/(r_U-g) + TD\)</td></tr>
+    <tr><td>Olvidar restar \(C(D)\) en el trade-off</td><td>Tu respuesta es \(V_U + TD\)</td><td>Resta \((k/2)D^2/V_U\)</td></tr>
+    <tr><td>Usar D/E donde va L = D/V</td><td>El WACC sale demasiado bajo</td><td>\(L = (D/E)/(1+D/E)\)</td></tr>
+    <tr><td>Olvidar restar g</td><td>El valor sale demasiado bajo</td><td>\(V_L = F/(WACC - g)\)</td></tr>
+    <tr><td>Mezclar \(\varphi\) al desapalancar y reapalancar</td><td>Usas dos modelos en un mismo ejercicio</td><td>Usa el mismo \(\varphi\) en los dos pasos</td></tr>
+    <tr><td>Ignorar \(\beta_D\) cuando no es cero</td><td>\(\beta_U\) sale demasiado baja</td><td>Suma \(\beta_D\,\tfrac{D}{E}\,\varphi\) en el numerador</td></tr>
+  </table></div>
+  <div class="card ok"><b>Antes de marcar una respuesta:</b> ¿incluiste todas las partes del valor (\(V_U\) + escudo − costos)? ¿Usaste el factor del modelo que te pidieron?</div>
+</section>
+
+<!-- 11 -->
+<section id="calculadora">
+  <h2><span class="n">11</span>Calculadora</h2>
+  <p>Cambia los datos y compara los cuatro modelos. M&amp;M se calibra al mismo D/V inicial; con g &gt; 0 se valora por APV. Las tasas van en porcentaje.</p>
+  <div class="card">
+    <div class="calc">
+      <label><span>FCFF próximo año (F)</span><input id="F" type="number" value="100" step="any"></label>
+      <label><span>r<sub>U</sub> (%)</span><input id="rU" type="number" value="12" step="any"></label>
+      <label><span>r<sub>D</sub> (%)</span><input id="rD" type="number" value="6" step="any"></label>
+      <label><span>Impuesto T (%)</span><input id="T" type="number" value="35" step="any"></label>
+      <label><span>L = D/V (%)</span><input id="L" type="number" value="40" step="any"></label>
+      <label><span>Crecimiento g (%)</span><input id="g" type="number" value="0" step="any"></label>
+    </div>
+    <div class="tablewrap"><table id="out">
+      <thead><tr><th>Modelo</th><th class="num">V<sub>L</sub></th><th class="num">D</th><th class="num">E</th><th class="num">V<sub>tax</sub></th><th class="num">r<sub>E</sub></th><th class="num">WACC</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="small" id="calcnote"></p>
+  </div>
+
+  <h3>Betas con los tres modelos</h3>
+  <div class="card">
+    <div class="calc">
+      <label><span>β<sub>E</sub> comparable</span><input id="bE" type="number" value="1.5" step="any"></label>
+      <label><span>D/E comparable</span><input id="deC" type="number" value="0.5" step="any"></label>
+      <label><span>D/E objetivo</span><input id="deT" type="number" value="0.8" step="any"></label>
+      <label><span>β<sub>D</sub></span><input id="bD" type="number" value="0" step="any"></label>
+      <label><span>T (%)</span><input id="bT" type="number" value="35" step="any"></label>
+      <label><span>r<sub>D</sub> (%)</span><input id="brD" type="number" value="6" step="any"></label>
+    </div>
+    <div class="tablewrap"><table id="outb">
+      <thead><tr><th>Modelo</th><th class="num">φ</th><th class="num">β<sub>U</sub></th><th class="num">β<sub>E</sub> objetivo</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Basado en la nota de clase «Estructura de capital y valoración», Finanzas Corporativas, Universidad EAFIT (prof. Diego Restrepo-Tobón). Referencias: Modigliani y Miller (1958, 1963), Harris y Pringle (1985), Miles y Ezzell (1980, 1985), Hamada (1972). Guía de estudio personal; las cifras son pedagógicas.
+  </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [{left: "$$", right: "$$", display: true}, {left: "\\(", right: "\\)", display: false}],
+      throwOnError: false
+    });
+  }
+});
+
+var nf = function (x, d) {
+  if (!isFinite(x)) return "—";
+  return x.toLocaleString("es-CO", {minimumFractionDigits: d, maximumFractionDigits: d});
+};
+var pct = function (x) { return isFinite(x) ? nf(x * 100, 2) + " %" : "—"; };
+var val = function (id) { return parseFloat(document.getElementById(id).value); };
+
+function models(F, rU, rD, T, L, g) {
+  var VU = F / (rU - g);
+  var rows = [];
+  // Sin impuestos (mismo FCFF)
+  (function () {
+    var VL = VU, D = L * VL, E = VL - D;
+    rows.push({name: "Sin impuestos", tag: "t-nt", VL: VL, D: D, E: E, Vtax: 0,
+      rE: rU + (rU - rD) * D / E, WACC: rU});
+  })();
+  // M&M: deuda fija calibrada al D/V inicial; APV
+  (function () {
+    var VL = VU / (1 - T * L), D = L * VL, E = VL - D;
+    rows.push({name: "M&M con impuestos", tag: "t-mm", VL: VL, D: D, E: E, Vtax: T * D,
+      rE: rU + (rU - rD) * (1 - T) * D / E, WACC: F / VL + g});
+  })();
+  // Harris y Pringle
+  (function () {
+    var W = rU - T * rD * L, VL = F / (W - g), D = L * VL, E = VL - D;
+    rows.push({name: "Harris y Pringle", tag: "t-hp", VL: VL, D: D, E: E, Vtax: VL - VU,
+      rE: rU + (rU - rD) * D / E, WACC: W});
+  })();
+  // Miles y Ezzell
+  (function () {
+    var f = (1 + rU) / (1 + rD), W = rU - T * rD * L * f, VL = F / (W - g), D = L * VL, E = VL - D;
+    var phi = 1 - T * rD / (1 + rD);
+    rows.push({name: "Miles y Ezzell", tag: "t-me", VL: VL, D: D, E: E, Vtax: VL - VU,
+      rE: rU + (rU - rD) * D / E * phi, WACC: W});
+  })();
+  return rows;
+}
+
+function renderCalc() {
+  var F = val("F"), rU = val("rU") / 100, rD = val("rD") / 100, T = val("T") / 100,
+      L = val("L") / 100, g = val("g") / 100;
+  var tb = document.querySelector("#out tbody"), note = document.getElementById("calcnote");
+  var bad = [F, rU, rD, T, L, g].some(function (x) { return !isFinite(x); });
+  if (bad || L < 0 || L >= 1 || g >= rU - T * rD * L * (1 + rU) / (1 + rD) - 1e-9) {
+    tb.innerHTML = "";
+    note.textContent = bad ? "Completa todos los datos." :
+      "Revisa los datos: L debe estar entre 0 % y 100 %, y g debe ser menor que el WACC.";
+    return;
+  }
+  tb.innerHTML = models(F, rU, rD, T, L, g).map(function (r) {
+    return "<tr><td><span class='tag " + r.tag + "'>" + r.name + "</span></td>" +
+      "<td class='num'>" + nf(r.VL, 2) + "</td><td class='num'>" + nf(r.D, 2) + "</td>" +
+      "<td class='num'>" + nf(r.E, 2) + "</td><td class='num'>" + nf(r.Vtax, 2) + "</td>" +
+      "<td class='num'>" + pct(r.rE) + "</td><td class='num'>" + pct(r.WACC) + "</td></tr>";
+  }).join("");
+  note.textContent = g > 0
+    ? "Con g > 0, M&M se valora por APV: VL = F/(rU − g) + T·D. Su WACC aquí es solo el inicial."
+    : "Con g = 0 deben salir los valores del laboratorio de la nota: 833,33 · 968,99 · 896,06 · 899,89.";
+}
+
+function renderBetas() {
+  var bE = val("bE"), deC = val("deC"), deT = val("deT"), bD = val("bD"),
+      T = val("bT") / 100, rD = val("brD") / 100;
+  var tb = document.querySelector("#outb tbody");
+  if ([bE, deC, deT, bD, T, rD].some(function (x) { return !isFinite(x); })) { tb.innerHTML = ""; return; }
+  var list = [
+    {name: "Hamada (M&M)", tag: "t-mm", phi: 1 - T},
+    {name: "Harris y Pringle", tag: "t-hp", phi: 1},
+    {name: "Miles y Ezzell", tag: "t-me", phi: 1 - T * rD / (1 + rD)}
+  ];
+  tb.innerHTML = list.map(function (m) {
+    var bU = (bE + bD * deC * m.phi) / (1 + deC * m.phi);
+    var bEt = bU + (bU - bD) * deT * m.phi;
+    return "<tr><td><span class='tag " + m.tag + "'>" + m.name + "</span></td>" +
+      "<td class='num'>" + nf(m.phi, 4) + "</td><td class='num'>" + nf(bU, 4) + "</td>" +
+      "<td class='num'>" + nf(bEt, 4) + "</td></tr>";
+  }).join("");
+}
+
+["F", "rU", "rD", "T", "L", "g"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderCalc); });
+["bE", "deC", "deT", "bD", "bT", "brD"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderBetas); });
+renderCalc();
+renderBetas();
+</script>
+</body>
+</html>
