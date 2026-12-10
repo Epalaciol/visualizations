@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finanzas Corporativas: resumen y calculadoras</title>
+<meta name="claude:search" content="Guía de estudio de Finanzas Corporativas con un resumen por clase (costo de capital, WACC, criterios de inversión, valoración con apalancamiento, estructura de capital, MM, Harris-Pringle, Miles-Ezzell y política de pagos) y calculadoras que muestran el paso a paso. Se elige un ejercicio, se cambian los datos y se validan los resultados. Estilo de periódico financiero con tablas y fórmulas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: semanario financiero serio, denso y claro, para estudiar la noche antes del examen
+   IDEA: la página de una edición dedicada: cada clase es una sección con su resumen y su "tabla de trabajo"
+   PICTURE: la calculadora viva con su resultado grande y el paso a paso con los números sustituidos
+   COLOUR and TYPE: blanco, tinta, rojo de cabecera, pizarra; Source Serif 4 títulos + Inter texto
+   LAYOUT: barra de clases fija, resumen en tres paneles, calculadora en dos columnas que se apilan en móvil */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#5b6670,#9fb0bb);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#7fb9d6);--pan:light-dark(#e3ecf0,#18262e);--rule:light-dark(#d5dde2,#2a3a44);--inp:light-dark(#fff,#0c1418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:120px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--mut);font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.mast{border-bottom:1px solid var(--rule)}
+.mast .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding-top:26px;padding-bottom:24px;align-items:end}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.mast h1{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.01em}
+.mast p{color:var(--mut);margin:12px 0 0;max-width:62ch}
+.jump{background:var(--pan);padding:18px}
+.jump label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.jump select{width:100%;min-height:46px;padding:8px 10px;border:1px solid var(--rule);background:var(--inp);font-size:16px}
+.jump small{display:block;color:var(--mut);margin-top:8px;font-size:13px}
+nav.cls{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav.cls .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.cls a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:12px 12px;border-bottom:3px solid transparent}
+nav.cls a:hover,nav.cls a.on{border-color:var(--red)}
+.map{padding:22px 0 8px}
+.map table td{white-space:normal;text-align:left;vertical-align:top}.map td:first-child{font-family:"Source Serif 4",serif;font-weight:700;color:var(--red);width:2em}
+.map a{color:var(--ink);font-weight:600}
+@media(max-width:760px){.mast .wrap{grid-template-columns:minmax(0,1fr)}.map th:nth-child(4),.map td:nth-child(4){display:none}}
+.map{overflow-x:auto}
+</style>
+<header class="mast"><div class="wrap">
+<div><span class="tab">Finanzas Corporativas · EAFIT</span>
+<h1>Las siete clases en una página: resumen, fórmulas y calculadoras</h1>
+<p>Cada clase trae sus ideas clave, las fórmulas con su número del libro y una calculadora por tipo de ejercicio. Los datos de partida son los de la lectura, así que puede comprobar que el resultado coincide antes de poner los suyos. Los porcentajes se escriben como 12 o 12,5 y las cifras sin separador de miles.</p></div>
+<div class="jump"><label for="pick">Ir directo a un ejercicio</label><select id="pick"><option value="">Escoja una calculadora…</option></select><small>Los valores que escriba quedan guardados en este navegador. «Restablecer ejemplo» vuelve a los de la lectura.</small></div>
+</div></header>
+<nav class="cls" aria-label="Clases"><div class="wrap">
+<a href="#clase-1">1 · Costo de capital</a><a href="#clase-2">2 · WACC corporativo</a><a href="#clase-3">3 · Criterios de inversión</a><a href="#clase-4">4 · Valoración con apalancamiento</a><a href="#clase-5">5 · Estructura de capital</a><a href="#clase-6">6 · MM, HP y ME</a><a href="#clase-7">7 · Política de pagos</a>
+</div></nav>
+
+<div class="wrap map"><table><thead><tr><th></th><th>Clase</th><th>Pregunta que responde</th><th>Calculadoras</th></tr></thead><tbody id="maprows"></tbody></table></div>
+
+<style>
+.cl{padding:clamp(28px,4vw,56px) 0 12px;border-top:1px solid var(--rule)}
+.cl header{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.cl header b{font:700 clamp(36px,5vw,52px)/1 "Source Serif 4",serif;color:var(--red)}
+.cl h2{font-size:clamp(26px,3.2vw,36px)}
+.src{color:var(--mut);font-size:14px;margin:0 0 18px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.sum>div{padding:14px 16px 16px;border-right:1px solid var(--rule)}.sum>div:last-child{border-right:0}
+.sum>div:nth-child(2){background:var(--pan)}
+.sum h3{font-size:19px;margin-bottom:8px}
+.sum ul{margin:0;padding-left:18px}.sum li{margin:0 0 7px;font-size:15px}
+.fl{list-style:none;padding:0!important}.fl li{margin-bottom:10px!important}.fl span.l{display:block;font-size:13px;color:var(--mut)}
+.tx{overflow-x:auto;overflow-y:hidden;display:block;padding:2px 0}
+.katex{font-size:1.02em}
+@media(max-width:900px){.sum{grid-template-columns:minmax(0,1fr)}.sum>div{border-right:0;border-bottom:1px solid var(--rule)}}
+</style>
+<main class="wrap">
+
+<section class="cl" id="clase-1"><header><b>1</b><h2>Costo de capital</h2></header>
+<p class="src">Berk y DeMarzo, secciones 10.8, 11.6, cap. 12, 13.3, 13.5, 14.3, 18.2 y 18.5 · Levi y Welch (2017)</p>
+<div class="sum">
+<div><h3>Ideas clave</h3><ul>
+<li>El costo de capital es un costo de oportunidad: el rendimiento esperado de otras inversiones con el mismo riesgo. Lo fija el mercado, no la empresa.</li>
+<li>Solo se remunera el riesgo sistemático. Un proyecto muy volátil puede tener menor costo de capital si casi todo su riesgo es diversificable.</li>
+<li>Una cartera es eficiente si y solo si cada título rinde lo que se le exige. Con el CAPM, la cartera eficiente es la del mercado.</li>
+<li>rf: bonos del gobierno de largo plazo (10 a 30 años). La prima histórica tiene un error estándar grande; la fundamental (Div/P + g) da 3 % a 5 %.</li>
+<li>Beta por regresión de excesos: al menos 2 años semanales o 5 mensuales; mismo índice en beta y prima.</li>
+<li>Para un proyecto: desapalancar las betas de comparables, promediar βU, reapalancar con la deuda del proyecto y calcular el WACC.</li>
+<li>Levi y Welch: encoger la beta dos veces (ruido y regresión a la media); datos diarios de 1 a 3 años; objetivo según tamaño; sin precios propios, pares de tamaño parecido, no promedio de industria.</li>
+</ul></div>
+<div><h3>Fórmulas</h3><ul class="fl">
+<li><span class="l">LMV (12.4) y beta (12.5)</span><span class="tx">r_i=r_f+\beta_i(E[R_M]-r_f),\quad \beta_i=\frac{SD(R_i)Corr(R_i,R_M)}{SD(R_M)}=\frac{Cov}{Var(R_M)}</span></li>
+<li><span class="l">Beta de una cartera (12.6) y alfa</span><span class="tx">\beta_P=\sum x_i\beta_i,\quad \alpha=E[R]-r</span></li>
+<li><span class="l">Prima fundamental (12.11) y error estándar</span><span class="tx">r_{mkt}=\frac{Div_1}{P_0}+g,\quad EE=\frac{SD}{\sqrt T}</span></li>
+<li><span class="l">Beta ajustada (12.10) y Levi-Welch ec. 7</span><span class="tx">\tfrac23\beta+\tfrac13,\quad 0{,}8\frac{\beta_{OLS}}{1+EE}+0{,}2\,\text{obj}</span></li>
+<li><span class="l">Activos (14.9) y patrimonio (14.10)</span><span class="tx">\beta_U=\tfrac EV\beta_E+\tfrac DV\beta_D,\quad \beta_E=\beta_U+\tfrac DE(\beta_U-\beta_D)</span></li>
+<li><span class="l">WACC (18.1) y (18.11)</span><span class="tx">r_{wacc}=\tfrac EV r_E+\tfrac DV r_D(1-\tau_c)=r_U-d\,\tau_c\,r_D</span></li>
+</ul></div>
+<div><h3>Ojo en el examen</h3><ul>
+<li>El WACC de la empresa solo sirve para proyectos de riesgo y financiación promedio: con una sola tasa se aceptan proyectos riesgosos malos y se rechazan seguros buenos.</li>
+<li>Con βD ≠ 0 se usa 14.9 completa: 0,6×1,40 + 0,4×0,30 = 0,96. βE=(1+D/E)βU solo vale con deuda sin riesgo.</li>
+<li>El costo de la deuda no es el costo del proyecto, y una beta de patrimonio no se usa sin desapalancar.</li>
+<li>Más error estándar ⇒ menos peso a la beta propia (Vasicek necesita media y desviación del corte transversal).</li>
+<li>La caja es deuda negativa: el apalancamiento se mide con deuda neta.</li>
+<li>Costos fijos altos (apalancamiento operativo) suben la beta de los activos.</li>
+</ul></div>
+</div>
+<div class="calcs" data-cls="1"></div></section>
+
+<section class="cl" id="clase-2"><header><b>2</b><h2>WACC de un proyecto con financiación corporativa</h2></header>
+<p class="src">Guía del WACC con financiación corporativa · aplicación a Colombia con datos de noviembre de 2026</p>
+<div class="sum">
+<div><h3>Ideas clave</h3><ul>
+<li>El riesgo es el del proyecto (comparables del negocio); la estructura es la de la empresa, que es la que se endeuda y responde con todos sus activos.</li>
+<li>Paso 1: rD = tasa soberana en pesos + margen; de ese margen sale βD = margen / PM_COP.</li>
+<li>Paso 2: 10 comparables de EE. UU., cada una desapalancada con la βD de su calificación (0,20 si no se conoce); el promedio es βU.</li>
+<li>Paso 3: I = CAPEX + KTNO. Caso base: misma proporción de deuda que hoy. Alternativa: f de la inversión con deuda, medida sobre la empresa con el proyecto (guía) o como deuda incremental d = f (Berk-DeMarzo).</li>
+<li>Paso 4: CAPM en dólares + riesgo país (EMBI 10 años), paso a pesos con inflaciones de largo plazo; o directamente con los TES.</li>
+<li>Las fórmulas de beta no llevan impuestos porque la empresa sigue una razón objetivo: el escudo tiene el riesgo del negocio.</li>
+</ul></div>
+<div><h3>Fórmulas</h3><ul class="fl">
+<li><span class="l">Tasa soberana y prima en pesos</span><span class="tx">r_{sob}=(1+r_f+PRP)\frac{1+\pi_{COL}}{1+\pi_{USA}}-1,\quad PM_{COP}=(E[R_M]-r_f)\frac{1+\pi_{COL}}{1+\pi_{USA}}</span></li>
+<li><span class="l">Deuda</span><span class="tx">r_D=r_{sob}+\text{margen},\quad \beta_D=\frac{\text{margen}}{PM_{COP}}</span></li>
+<li><span class="l">Desapalancar</span><span class="tx">\beta_U=\frac{\beta_E+\beta_D\frac DE}{1+\frac DE}</span></li>
+<li><span class="l">Estructura con el proyecto</span><span class="tx">D_1=D_0+fI,\ E_1=E_0+(1-f)I,\ d=\frac{D_1}{D_1+E_1}</span></li>
+<li><span class="l">Capital y WACC</span><span class="tx">r_{E,COP}=r_{sob}+\beta_E PM_{COP},\quad WACC_{real}=\frac{1+WACC_{nom}}{1+\pi}-1</span></li>
+</ul></div>
+<div><h3>Ojo en el examen</h3><ul>
+<li>Con TES no se suma riesgo país: ya está en la tasa.</li>
+<li>La prima se escala por el factor de inflación; convertirla como tasa sumaría la devaluación dos veces.</li>
+<li>El WACC real de la forma TES usa la inflación implícita (TES pesos vs. UVR), no la meta del Banco de la República.</li>
+<li>βD de referencia: A 0,05 · BBB 0,10 · BB 0,17 · B 0,26 · CCC 0,31 · desconocida 0,20.</li>
+<li>rf según vida: 5 → bono a 5; 10 → a 10; 15 → promedio 10 y 20; 20 → a 20.</li>
+<li>Más deuda sube βE y rE pero baja el WACC; el margen fijo no refleja el mayor riesgo.</li>
+</ul></div>
+</div>
+<div class="calcs" data-cls="2"></div></section>
+
+<section class="cl" id="clase-3"><header><b>3</b><h2>Criterios de decisión de inversión</h2></header>
+<p class="src">Berk y DeMarzo, capítulos 6 y 7 (sin 7.5) · Graham y Harvey (2001)</p>
+<div class="sum">
+<div><h3>Ideas clave</h3><ul>
+<li>El VPN es la regla de referencia: aditivo, usa la tasa por riesgo y mide valor creado. Aceptar si VPN &gt; 0.</li>
+<li>La TIR falla con flujos «cobrar primero, pagar después» (la regla se invierte), con varios cambios de signo (varias o ninguna TIR) y entre excluyentes (escala, momento y riesgo).</li>
+<li>Entre excluyentes: mismo horizonte, una tasa por riesgo y el mayor VPN. La TIR incremental es la tasa de cruce.</li>
+<li>MTIR: positivos llevados al final a la tasa de reinversión, negativos a hoy a la tasa de financiación; da una sola tasa, pero no resuelve tamaño ni riesgo.</li>
+<li>Período de recuperación: ignora el valor del dinero y lo que pasa después de N; útil solo como medida de liquidez.</li>
+<li>Con recursos escasos, IR = VPN / recurso; falla con indivisibilidades o varias restricciones.</li>
+<li>Flujos incrementales: incluir costos de oportunidad y externalidades; excluir costos hundidos e intereses.</li>
+</ul></div>
+<div><h3>Fórmulas</h3><ul class="fl">
+<li><span class="l">Flujo de caja libre</span><span class="tx">FCL=EBIT(1-t)+D\&A-\Delta KTNO-CAPEX</span></li>
+<li><span class="l">VPN y TIR</span><span class="tx">VPN=-I_0+\sum\frac{FCL_t}{(1+r)^t},\quad VPN(TIR)=0</span></li>
+<li><span class="l">Perpetuidad creciente</span><span class="tx">VPN=-I_0+\frac{FCL_1}{r-g},\quad TIR=\frac{FCL_1}{I_0}+g</span></li>
+<li><span class="l">MTIR</span><span class="tx">MTIR=\left(\frac{VF\ positivos}{VP\ negativos}\right)^{1/T}-1</span></li>
+<li><span class="l">VEA y su relación con el VPN</span><span class="tx">VEA_n=C_n-rI_{n-1}-Dep_n,\quad \sum\frac{VEA_n}{(1+r)^n}=VPN</span></li>
+<li><span class="l">Índice de rentabilidad y rescate</span><span class="tx">IR=\frac{VPN}{\text{recurso}},\quad P_v-\tau_c(P_v-VL)</span></li>
+</ul></div>
+<div><h3>Ojo en el examen</h3><ul>
+<li>Si los flujos positivos llegan primero, la TIR es un costo: se acepta si TIR &lt; r.</li>
+<li>Nunca compare la TIR de un proyecto con la de otro.</li>
+<li>La TIR no cambia con la escala; el VPN sí (lavandería: 20 máquinas).</li>
+<li>Escudo de la depreciación: τc × depreciación; por eso la depreciación acelerada vale más.</li>
+<li>Encuesta Graham y Harvey: 74,9 % usa VPN; cerca de 50 % el período de recuperación.</li>
+<li>Sensibilidad: un supuesto a la vez; escenarios: varios a la vez; equilibrio: el valor del supuesto que hace VPN = 0.</li>
+</ul></div>
+</div>
+<div class="calcs" data-cls="3"></div></section>
+
+<section class="cl" id="clase-4"><header><b>4</b><h2>Valoración con apalancamiento y modelo financiero</h2></header>
+<p class="src">Berk y DeMarzo, capítulos 18 y 19 (caso Ideko)</p>
+<div class="sum">
+<div><h3>Ideas clave</h3><ul>
+<li>Supuestos de partida: proyecto de riesgo promedio, razón D/E constante y solo impuestos corporativos.</li>
+<li>WACC: descuenta el FCL a rwacc. APV: V^U a rU más el VP del escudo, menos costos de dificultades, agencia y emisión. FCP: flujo al patrimonio descontado a rE.</li>
+<li>Con razón objetivo el escudo tiene el riesgo de los activos: se descuenta a rU. Con deuda predeterminada, a rD.</li>
+<li>Si el apalancamiento cambia, use el APV (WACC y rE cambian año a año).</li>
+<li>La deuda del proyecto es el cambio en la deuda neta total de la empresa, no el préstamo atado al activo.</li>
+<li>Ideko: múltiplos de comparables, plan de negocios, FCL, rU con betas desapalancadas, valor de continuación y APV con programa de deuda fijo; TIR y múltiplo del efectivo para el fondo.</li>
+</ul></div>
+<div><h3>Fórmulas</h3><ul class="fl">
+<li><span class="l">WACC y rU antes de impuestos (18.6)</span><span class="tx">r_{wacc}=r_U-d\tau_cr_D,\quad r_U=\tfrac EV r_E+\tfrac DV r_D</span></li>
+<li><span class="l">APV y FCP</span><span class="tx">V^L=V^U+VP(\tau_cr_DD_{t-1}),\quad FCP=FCL-(1-\tau_c)Int+(D_t-D_{t-1})</span></li>
+<li><span class="l">Cobertura constante (18.14)</span><span class="tx">Int_t=kFCL_t\Rightarrow V^L=(1+\tau_ck)V^U</span></li>
+<li><span class="l">Ajuste periódico (18.21)</span><span class="tx">r_{wacc}=r_U-d\tau_c[r_D+\phi(r_U-r_D)],\ \phi=\frac{T^s}{\tau_cD}</span></li>
+<li><span class="l">Impuestos personales</span><span class="tx">r_D^*=r_D\frac{1-\tau_i}{1-\tau_e},\ \tau^*=1-\frac{(1-\tau_c)(1-\tau_e)}{1-\tau_i}</span></li>
+<li><span class="l">Valor de continuación</span><span class="tx">FCL_{T+1}=(1+g)EBIT_T(1-\tau)-g\,KTN_T-g\,AF_T</span></li>
+</ul></div>
+<div><h3>Ojo en el examen</h3><ul>
+<li>No cuente el escudo dos veces: si descuenta a rwacc, no sume el VP del escudo.</li>
+<li>No use un WACC constante cuando la deuda sigue un programa fijo.</li>
+<li>Al cambiar la deuda, recalcule desde rU: cambiar solo las ponderaciones subestima el WACC.</li>
+<li>El efectivo excedente es deuda negativa; no olvide activos o pasivos fuera del FCL.</li>
+<li>Un préstamo subsidiado vale el VPN de sus flujos a la tasa justa más su escudo.</li>
+<li>El WACC no usa tasas personales (ya están en rE y rD); el APV sí.</li>
+</ul></div>
+</div>
+<div class="calcs" data-cls="4"></div></section>
+
+<section class="cl" id="clase-5"><header><b>5</b><h2>Estructura de capital</h2></header>
+<p class="src">Berk y DeMarzo, capítulos 14, 15 y 16 · Myers y Majluf (1984) · Jensen y Meckling (1976) · Jensen (1986)</p>
+<div class="sum">
+<div><h3>Ideas clave</h3><ul>
+<li>Mercado perfecto (precios competitivos, sin impuestos ni costos, financiación que no cambia los flujos): MM I, el valor no depende de la deuda.</li>
+<li>MM II: rE sube con D/E para dejar el WACC igual a rU. La UPA esperada sube con la deuda, pero también su riesgo: el precio no cambia.</li>
+<li>Con impuestos, V^L = V^U + VP(escudo). Deuda permanente: τcD. En una recapitalización el precio sube al anunciarla.</li>
+<li>Con impuestos personales la ventaja es τ*; el escudo existe solo mientras haya utilidad gravable.</li>
+<li>Teoría del intercambio: escudo menos dificultades financieras, costos de agencia (sustitución de activos, subinversión, retiro de efectivo) más beneficios de agencia (concentración, menos flujo libre, compromiso).</li>
+<li>Información asimétrica: la emisión de acciones baja el precio (selección adversa); orden jerárquico: fondos internos, deuda, acciones.</li>
+</ul></div>
+<div><h3>Fórmulas</h3><ul class="fl">
+<li><span class="l">MM I y II</span><span class="tx">V^L=E+D=V^U,\quad r_E=r_U+\tfrac DE(r_U-r_D)</span></li>
+<li><span class="l">Con impuestos</span><span class="tx">V^L=V^U+\tau_cD,\quad r_E=r_U+\tfrac DE(1-\tau_c)(r_U-r_D)\ \text{(deuda permanente)}</span></li>
+<li><span class="l">Ventaja efectiva (15.7)</span><span class="tx">\tau^*=1-\frac{(1-\tau_c)(1-\tau_e)}{1-\tau_i},\ V^L=V^U+\tau^*D</span></li>
+<li><span class="l">WACC por política</span><span class="tx">\text{objetivo: }r_U-d\tau_cr_D;\ \text{permanente: }r_U(1-\tau_cd)</span></li>
+<li><span class="l">Intercambio (16.2)</span><span class="tx">V^L=V^U+VP(esc.)-VP(dif.)-VP(ag.)+VP(benef.)</span></li>
+</ul></div>
+<div><h3>Ojo en el examen</h3><ul>
+<li>Apalancamiento casero: el inversionista replica la deuda de la empresa; si V^L ≠ V^U hay arbitraje.</li>
+<li>«La deuda es barata» es falso en mercado perfecto: rE sube y compensa.</li>
+<li>Más deuda óptima: utilidad gravable alta y estable, activos tangibles, poco crecimiento. Menos: activos intangibles, oportunidades de crecimiento, volatilidad.</li>
+<li>En quiebra con mercado perfecto no se pierde valor: el costo viene de los costos directos e indirectos.</li>
+<li>Los acreedores anticipan los costos de agencia y los cobran: los asume el accionista.</li>
+<li>Señales: más deuda indica confianza; emitir acciones indica que no están subvaluadas.</li>
+</ul></div>
+</div>
+<div class="calcs" data-cls="5"></div></section>
+
+<section class="cl" id="clase-6"><header><b>6</b><h2>Estructura de capital y valoración: MM, Harris-Pringle y Miles-Ezzell</h2></header>
+<p class="src">Nota de clase «Estructura de capital MM, HP y ME» (lectura del quiz) · mini casos «g cero» y «g positiva» de Brightspace · MM (1958, 1963), Harris y Pringle (1985), Miles y Ezzell (1980, 1985)</p>
+<div class="sum">
+<div><h3>Ideas clave</h3><ul>
+<li>Todo se reduce a una pregunta: ¿qué tan riesgoso es el beneficio tributario de la deuda (BTD)? Eso fija su tasa de descuento.</li>
+<li>MM 1958: sin impuestos, no arbitraje ⇒ V_L = V_U, WACC = rU, y la tasa de corte de inversión es rU (Proposición III: aceptar si ρ &gt; rU).</li>
+<li>MM 1963: deuda nominal permanente. El BTD es fijo, se descuenta a rD: V_tax = TD y ∂V_L/∂D = T (más deuda siempre).</li>
+<li>Harris y Pringle: D = L·V con rebalanceo continuo. El BTD tiene el riesgo de los activos: se descuenta a rU.</li>
+<li>Miles y Ezzell: rebalanceo anual. El BTD del primer año es conocido (rD); los siguientes dependen del valor (rU).</li>
+<li>Trade-off: V_L(D) = V_U + TD − C(D); óptimo donde T = C'(D), con C'' &gt; 0.</li>
+</ul></div>
+<div><h3>Fórmulas</h3><ul class="fl">
+<li><span class="l">MM con impuestos</span><span class="tx">V_L=V_U+TD,\ r_E=r_U+(r_U-r_D)(1-T)\tfrac DE,\ WACC=r_U(1-TL)</span></li>
+<li><span class="l">Harris y Pringle</span><span class="tx">WACC_{HP}=r_U-Tr_DL,\ r_E=r_U+(r_U-r_D)\tfrac DE,\ V_{tax}=\frac{Tr_DD}{r_U-g}</span></li>
+<li><span class="l">Miles y Ezzell</span><span class="tx">WACC_{ME}=r_U-Tr_DL\frac{1+r_U}{1+r_D},\ r_E=r_U+(r_U-r_D)\tfrac DE\Big[1-\frac{Tr_D}{1+r_D}\Big]</span></li>
+<li><span class="l">Forma general con φ y betas</span><span class="tx">\beta_E=\beta_U+(\beta_U-\beta_D)\tfrac DE\varphi,\quad \varphi_{MM}=1-T,\ \varphi_{HP}=1,\ \varphi_{ME}=1-\frac{Tr_D}{1+r_D}</span></li>
+<li><span class="l">Valor con crecimiento</span><span class="tx">V_L=\frac{F}{WACC-g},\quad V_U=\frac F{r_U-g}</span></li>
+<li><span class="l">Trade-off cuadrático</span><span class="tx">C(D)=\tfrac k2\frac{D^2}{V_U}\Rightarrow D^*=\frac{TV_U}{k}</span></li>
+</ul></div>
+<div><h3>Ojo en el quiz</h3><ul>
+<li>Orden con los mismos datos: WACC_MM &lt; WACC_ME &lt; WACC_HP &lt; rU (ej.: 10,32 % &lt; 11,11 % &lt; 11,16 % &lt; 12 %).</li>
+<li>En HP el rE es el mismo del caso sin impuestos (φ = 1).</li>
+<li>Hamada = desapalancar con (1 − T): supone deuda fija (MM). Con rebalanceo, la fórmula va sin impuestos.</li>
+<li>Use el mismo φ para desapalancar y reapalancar.</li>
+<li>Con g &gt; 0, el WACC de MM es solo el inicial: valore por APV.</li>
+<li>WACC = rU sin impuestos; la deuda «barata» se compensa con rE.</li>
+</ul></div>
+</div>
+<div class="calcs" data-cls="6"></div></section>
+
+<section class="cl" id="clase-7"><header><b>7</b><h2>Política de pagos: dividendos y recompras</h2></header>
+<p class="src">Berk y DeMarzo, capítulo 17 · Lintner (1956)</p>
+<div class="sum">
+<div><h3>Ideas clave</h3><ul>
+<li>Formas: dividendo regular o especial, rendimiento de capital; recompra en mercado abierto, oferta de compra, subasta holandesa, recompra dirigida.</li>
+<li>En mercados perfectos (MM) la política es irrelevante: dividendo, recompra o dividendo con emisión dan el mismo valor; el inversionista arma su dividendo casero.</li>
+<li>Falacias: la recompra no sube el precio por menor oferta; el «pájaro en mano» no aplica.</li>
+<li>Impuestos: los dividendos pagan más (τd &gt; τg), lo que favorece la recompra; aparecen clientelas y la captura del dividendo.</li>
+<li>Retener caja tiene desventaja fiscal (τ* retener) y costos de agencia; se justifica por costos de emisión y de dificultades financieras (holgura).</li>
+<li>Señales: los dividendos se suavizan (Lintner); subirlos indica confianza en flujos permanentes. Las recompras son señal más débil y dependen del precio.</li>
+<li>Dividendos en acciones y divisiones no crean valor; mueven el precio a un rango negociable.</li>
+</ul></div>
+<div><h3>Fórmulas</h3><ul class="fl">
+<li><span class="l">Precio con y sin dividendo</span><span class="tx">P_{cum}=Div_0+VP(Div\ futuros),\quad P_{ex}=VP(Div\ futuros)</span></li>
+<li><span class="l">Tasa efectiva sobre dividendos</span><span class="tx">\tau_d^*=\frac{\tau_d-\tau_g}{1-\tau_g},\quad P_{cum}-P_{ex}=Div(1-\tau_d^*)</span></li>
+<li><span class="l">Desventaja de retener</span><span class="tx">\tau^*_{retener}=1-\frac{(1-\tau_c)(1-\tau_g)}{1-\tau_i}</span></li>
+<li><span class="l">Impuesto promedio del accionista</span><span class="tx">\tau_e=\alpha\tau_d+(1-\alpha)\tau_g</span></li>
+<li><span class="l">División o dividendo en acciones</span><span class="tx">P'=\frac{P}{1+s}</span></li>
+</ul></div>
+<div><h3>Ojo en el examen</h3><ul>
+<li>El dividendo no es dinero adicional: el precio cae al separarse.</li>
+<li>Un dividendo mayor hoy significa menores dividendos futuros (o emisión).</li>
+<li>No todo aumento de dividendo es buena noticia: puede indicar falta de proyectos.</li>
+<li>Recomprar acciones subvaluadas transfiere valor de quien vende a quien se queda.</li>
+<li>Rexton: expansión con VPN negativo destruye valor; la recompra no crea valor, evita destruirlo.</li>
+<li>Una división de acciones no crea valor.</li>
+</ul></div>
+</div>
+<div class="calcs" data-cls="7"></div></section>
+</main>
+<footer class="wrap" style="padding:28px 0 48px;color:var(--mut);font-size:13px;border-top:1px solid var(--rule);margin-top:32px">Basado en las lecturas interactivas del curso (prof. Diego Restrepo-Tobón), la guía del WACC con financiación corporativa y la guía de Levi y Welch. Los valores iniciales son los de cada lectura salvo donde la calculadora dice «ejemplo propio».</footer>
+<style>
+.calcs{margin:26px 0 10px}
+.calcs>h3{font-size:22px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{border:1px solid var(--rule);background:var(--bg);padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px;text-align:left}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.calc{border-top:3px solid var(--red);padding-top:14px}
+.calc h4{font:600 24px/1.15 "Source Serif 4",serif;margin:0 0 6px}
+.ctop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.ctop .tx{color:var(--sl)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button,.pre button{border:1px solid var(--sl);background:transparent;color:var(--sl);padding:6px 10px;min-height:36px;cursor:pointer;font-size:13px;font-weight:600}
+.pre{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pre span{font-size:13px;color:var(--mut);align-self:center}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;margin-top:10px}
+.ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 12px;align-content:start}
+.f label{display:block;font-size:13px;font-weight:500;margin-bottom:3px;color:var(--mut);line-height:1.3}
+.f .box{display:flex;align-items:center;border:1px solid var(--rule);background:var(--inp)}
+.f input,.f select{width:100%;border:0;background:transparent;padding:9px 10px;font-size:16px;min-height:44px}
+.f .u{padding:0 10px;color:var(--mut);font-size:14px}
+.f.wide{grid-column:1/-1}.f textarea{width:100%;min-height:110px;border:1px solid var(--rule);background:var(--inp);padding:8px 10px;font:15px/1.45 ui-monospace,Menlo,monospace}
+.f.wide input{font-family:ui-monospace,Menlo,monospace}
+.res{background:var(--pan);padding:16px 18px}
+.big{font:700 clamp(34px,5vw,50px)/1 "Source Serif 4",serif;margin:2px 0 4px;overflow-wrap:anywhere}
+.bigl{font-size:14px;font-weight:600;color:var(--mut)}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 16px;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.kv div span{display:block;font-size:12.5px;color:var(--mut)}.kv div b{font-size:17px;font-variant-numeric:tabular-nums}
+.note{margin-top:12px;font-size:14.5px;border-left:3px solid var(--red);padding-left:10px}
+.steps{margin:16px 0 0;padding-left:20px;font-variant-numeric:tabular-nums;font-size:14.5px}.steps li{margin-bottom:5px}
+.tb{margin-top:16px}.tb td{font-variant-numeric:tabular-nums}
+.ex{font-size:13px;color:var(--mut);margin:4px 0 0}
+.fig{position:relative;height:260px;margin-top:16px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:6px}.leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+.err{color:var(--red);font-weight:600}
+@media(max-width:820px){.cg{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+/*CALCS-START*/
+const R = String.raw;
+const pw = Math.pow;
+const npv = (r, cf) => cf.reduce((s, c, t) => s + c / pw(1 + r, t), 0);
+const ann = (r, n) => r === 0 ? n : (1 - pw(1 + r, -n)) / r;
+function irrAll(cf) {
+  const out = []; const f = r => npv(r, cf);
+  let a = -0.99, fa = f(a);
+  for (let i = 1; i <= 4000; i++) {
+    const b = -0.99 + i * 0.0025 * (1 + i / 400); const fb = f(b);
+    if (isFinite(fa) && isFinite(fb) && fa * fb < 0) {
+      let lo = a, hi = b, flo = fa;
+      for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2, fm = f(m); if (flo * fm <= 0) hi = m; else { lo = m; flo = fm; } }
+      out.push((lo + hi) / 2);
+    } else if (fb === 0) out.push(b);
+    a = b; fa = fb; if (b > 50) break;
+  }
+  return out;
+}
+const signChanges = cf => { let s = 0, p = 0; for (const c of cf) { if (c === 0) continue; const g = Math.sign(c); if (p && g !== p) s++; p = g; } return s; };
+const RATING = { 'A': 0.05, 'BBB': 0.10, 'BB': 0.17, 'B': 0.26, 'CCC': 0.31, 'NC': 0.20 };
+function normRating(s) { s = String(s || '').toUpperCase().replace(/\s|O SUPERIOR|\+|-/g, ''); if (s.startsWith('AA') || s === 'A') return 'A'; if (RATING[s] !== undefined) return s; return 'NC'; }
+
+const CALCS = [
+/* ================= CLASE 1 ================= */
+{ id: 'c1_capm', cls: 1, t: 'CAPM, línea del mercado de valores y alfa',
+  tex: R`r_i=r_f+\beta_i\,(E[R_M]-r_f)\qquad \alpha=E[R_i]-r_i`,
+  in: [['rf', 'Tasa libre de riesgo', 4, '%'], ['mrp', 'Prima por riesgo del mercado', 6, '%'], ['b', 'Beta', 1.2], ['er', 'Rendimiento esperado (o TIR del proyecto)', 13, '%']],
+  run(v, f) { const r = v.rf + v.b * v.mrp, a = v.er - r;
+    return { res: [['Rendimiento requerido r', f.p(r), 1], ['Alfa', f.pp(a)]],
+      steps: [`r = ${f.p(v.rf)} + ${f.n(v.b)} × ${f.p(v.mrp)} = ${f.p(r)}`, `α = ${f.p(v.er)} − ${f.p(r)} = ${f.pp(a)}`],
+      note: a > 0 ? 'Por encima de la LMV: si es proyecto, VPN > 0 (aceptar); si es acción, está barata.' : a < 0 ? 'Por debajo de la LMV: rendimiento esperado menor que el requerido (rechazar / acción cara).' : 'Sobre la LMV: alfa cero.' }; } },
+
+{ id: 'c1_betasd', cls: 1, t: 'Beta desde volatilidad y correlación (riesgo sistemático vs. diversificable)',
+  tex: R`\beta_i=\frac{SD(R_i)\,Corr(R_i,R_M)}{SD(R_M)}\quad SD(\varepsilon)=SD(R_i)\sqrt{1-Corr^2}`,
+  in: [['sdi', 'Volatilidad del título o proyecto', 40, '%'], ['c', 'Correlación con el mercado', 0.3], ['sdm', 'Volatilidad del mercado', 16, '%'], ['rf', 'Tasa libre de riesgo', 4, '%'], ['mrp', 'Prima del mercado', 6, '%']],
+  run(v, f) { const com = v.sdi * v.c, div = v.sdi * Math.sqrt(1 - v.c * v.c), b = com / v.sdm, r = v.rf + b * v.mrp;
+    return { res: [['Beta', f.n(b, 3), 1], ['Costo de capital', f.p(r)], ['Volatilidad común', f.p(com)], ['Volatilidad diversificable', f.p(div)], ['R² (fracción común de la varianza)', f.p(v.c * v.c, 1)]],
+      steps: [`Volatilidad común = ${f.p(v.sdi)} × ${f.n(v.c)} = ${f.p(com)}`, `β = ${f.p(com)} / ${f.p(v.sdm)} = ${f.n(b, 3)}`, `Diversificable = ${f.p(v.sdi)} × √(1 − ${f.n(v.c)}²) = ${f.p(div)}`, `r = ${f.p(v.rf)} + ${f.n(b, 3)} × ${f.p(v.mrp)} = ${f.p(r)}`],
+      note: 'Las dos volatilidades no suman la total: suman sus cuadrados. Solo la común se remunera.' }; } },
+
+{ id: 'c1_cartera', cls: 1, t: 'Rendimiento requerido frente a una cartera P (ec. 11.19–11.21)',
+  tex: R`\beta_i^P=\frac{SD(R_i)\,Corr(R_i,R_P)}{SD(R_P)}\qquad r_i=r_f+\beta_i^P(E[R_P]-r_f)`,
+  in: [['erp', 'Rendimiento esperado de P', 15, '%'], ['sdp', 'Volatilidad de P', 20, '%'], ['rf', 'Tasa libre de riesgo', 3, '%'], ['eri', 'Rendimiento esperado de la inversión i', 9, '%'], ['sdi', 'Volatilidad de i', 35, '%'], ['c', 'Correlación de i con P', 0.1], ['x', 'Monto de i agregado por cada peso en P', 0, '%']],
+  run(v, f) {
+    const calc = x => { const erx = v.erp + x * (v.eri - v.rf), cov = x * v.sdi ** 2 + v.c * v.sdi * v.sdp, sdx = Math.sqrt(v.sdp ** 2 + x * x * v.sdi ** 2 + 2 * x * v.c * v.sdi * v.sdp), cx = cov / (v.sdi * sdx), b = v.sdi * cx / sdx, ri = v.rf + b * (erx - v.rf); return { erx, cov, sdx, cx, b, ri, sh: (erx - v.rf) / sdx }; };
+    const k = calc(v.x); let xs = null;
+    if (v.eri > calc(0).ri) { let lo = 0, hi = 20; for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (v.eri > calc(m).ri) lo = m; else hi = m; } xs = lo; }
+    return { res: [['Rendimiento requerido', f.p(k.ri), 1], ['Beta con la cartera', f.n(k.b, 3)], ['Esperado − requerido', f.pp(v.eri - k.ri)], ['Sharpe de la cartera', f.n(k.sh, 4)], ['Sharpe máxima con x =', xs === null ? 'no conviene agregar' : f.p(xs, 1)]],
+      steps: [`1. E[R] cartera = ${f.p(v.erp)} + ${f.n(v.x)} × (${f.p(v.eri)} − ${f.p(v.rf)}) = ${f.p(k.erx)}`, `2. Cov(i, cartera) = ${f.n(v.x)}×${f.n(v.sdi)}² + ${f.n(v.c)}×${f.n(v.sdi)}×${f.n(v.sdp)} = ${f.n(k.cov, 5)}`, `3. SD cartera = ${f.p(k.sdx)}`, `4. Corr(i, cartera) = ${f.n(k.cx, 3)}`, `5. β = ${f.p(v.sdi)} × ${f.n(k.cx, 3)} / ${f.p(k.sdx)} = ${f.n(k.b, 3)}`, `6. r = ${f.p(v.rf)} + ${f.n(k.b, 3)} × ${f.p(k.erx - v.rf)} = ${f.p(k.ri)}`],
+      note: 'Agregar i mejora el Sharpe mientras E[Ri] > ri. En el óptimo E[Ri] = ri (cartera eficiente).' }; } },
+
+{ id: 'c1_mrp', cls: 1, t: 'Prima del mercado: histórica (con error estándar) vs. fundamental',
+  tex: R`EE=\frac{SD}{\sqrt{T}}\qquad r_{mkt}=\frac{Div_1}{P_0}+g`,
+  in: [['h', 'Exceso de rendimiento promedio histórico', 5.7, '%'], ['sd', 'Volatilidad anual del mercado', 20, '%'], ['T', 'Años de datos', 50], ['dy', 'Rendimiento del dividendo del índice', 2, '%'], ['g', 'Crecimiento esperado del dividendo', 6, '%'], ['rf', 'Tasa libre de riesgo', 4.5, '%']],
+  run(v, f) { const se = v.sd / Math.sqrt(v.T), lo = Math.max(0, v.h - 2 * se), hi = v.h + 2 * se, rm = v.dy + v.g, pf = rm - v.rf;
+    return { res: [['Prima histórica', f.p(v.h)], ['Error estándar', f.p(se), 1], ['Intervalo ±2 EE', `${f.p(lo, 1)} a ${f.p(hi, 1)}`], ['r mercado fundamental', f.p(rm)], ['Prima fundamental', f.p(pf), 1]],
+      steps: [`EE = ${f.p(v.sd)} / √${v.T} = ${f.p(se)}`, `r_mkt = ${f.p(v.dy)} + ${f.p(v.g)} = ${f.p(rm)}; prima = ${f.p(rm)} − ${f.p(v.rf)} = ${f.p(pf)}`],
+      table: { head: ['Beta', 'rE límite inf.', 'rE histórica', 'rE límite sup.', 'rE fundamental'], rows: [0.5, 1, 1.5].map(b => [f.n(b, 1), f.p(v.rf + b * lo, 1), f.p(v.rf + b * v.h, 1), f.p(v.rf + b * hi, 1), f.p(v.rf + b * pf, 1)]) },
+      note: `Para reducir el EE a la mitad se necesitan ${f.n(v.T * 4, 0)} años de datos.` }; } },
+
+{ id: 'c1_ajuste', cls: 1, t: 'Ajuste de la beta: Blume, Vasicek y Levi-Welch',
+  tex: R`\beta_{adj}=\tfrac23\beta+\tfrac13\quad \beta_{VCK}=w\beta_{OLS}+(1-w)\bar\beta,\ w=\frac{\sigma^2_{cs}}{\sigma^2_{cs}+EE^2}\quad \beta_{LW}\approx0{,}8\frac{\beta_{OLS}}{1+EE}+0{,}2\,\text{obj}`,
+  in: [['b', 'Beta OLS', 1.5], ['se', 'Error estándar de la beta', 0.2], ['m', 'Promedio de betas del corte transversal', 1], ['s', 'Desviación de betas del corte transversal', 0.62], ['obj', 'Objetivo por tamaño (0,5 peq.; 0,7 med.; 0,9 grande)', 0.9], ['sh', 'Segundo encogimiento LW (20 % a 30 %)', 25, '%'], ['rf', 'Tasa libre de riesgo', 4, '%'], ['mrp', 'Prima del mercado', 5, '%']],
+  run(v, f) { const bl = 2 / 3 * v.b + 1 / 3, w = v.s ** 2 / (v.s ** 2 + v.se ** 2), vck = w * v.b + (1 - w) * v.m, lw1 = (1 - v.sh) * vck + v.sh * v.obj, lw7 = 0.8 * v.b / (1 + v.se) + 0.2 * v.obj, lw2 = 0.65 * v.b + 0.35 * v.obj;
+    const rows = [['OLS', v.b], ['Blume (12.10)', bl], ['Vasicek', vck], ['LW dos pasos (ec. 1)', lw1], ['LW un paso (ec. 7)', lw7], ['LW 65 % OLS + 35 % obj. (ec. 2)', lw2]];
+    return { res: [['LW un paso (ec. 7)', f.n(lw7, 3), 1], ['Vasicek', f.n(vck, 3)], ['Peso de la OLS en Vasicek', f.p(w, 1)], ['Blume', f.n(bl, 3)]],
+      steps: [`Blume: 2/3×${f.n(v.b)} + 1/3 = ${f.n(bl, 3)}`, `Vasicek: w = ${f.n(v.s)}² / (${f.n(v.s)}² + ${f.n(v.se)}²) = ${f.n(w, 3)} → ${f.n(w, 3)}×${f.n(v.b)} + ${f.n(1 - w, 3)}×${f.n(v.m)} = ${f.n(vck, 3)}`, `LW dos pasos: (1 − ${f.p(v.sh, 0)})×${f.n(vck, 3)} + ${f.p(v.sh, 0)}×${f.n(v.obj)} = ${f.n(lw1, 3)}`, `LW ec. 7: 0,8×${f.n(v.b)}/(1+${f.n(v.se)}) + 0,2×${f.n(v.obj)} = ${f.n(lw7, 3)}`, `Intervalo OLS ±2 EE: ${f.n(v.b - 2 * v.se)} a ${f.n(v.b + 2 * v.se)}`],
+      table: { head: ['Método', 'Beta', 'rE'], rows: rows.map(([a, b]) => [a, f.n(b, 3), f.p(v.rf + b * v.mrp)]) },
+      note: 'Vasicek necesita media y desviación de las betas del corte transversal. Más error estándar ⇒ menos peso a la beta propia. Sin precios propios: pares de tamaño similar con datos diarios, no promedio de industria (Levi y Welch).' }; } },
+
+{ id: 'c1_comp', cls: 1, t: 'Costo de capital del proyecto con empresas comparables (ej. 14.7)',
+  tex: R`\beta_U=\tfrac{E}{V}\beta_E+\tfrac{D}{V}\beta_D\quad \beta_E=\beta_U+\tfrac DE(\beta_U-\beta_D)\quad r_{wacc}=r_U-d\,\tau_c\,r_D`,
+  in: [['rows', 'Comparables: nombre; βE; D/E; βD (una por línea, se puede pegar desde Excel)', 'LUV;1,13;0,15;0\nALK;1,80;1,06;0,15\nSKYW;1,69;1,05;0,15\nMESA;3,27;3,52;0,30\nCAL;3,76;5,59;0,40', 'rows'], ['rf', 'Tasa libre de riesgo', 4, '%'], ['mrp', 'Prima del mercado', 6, '%'], ['d', 'D/V del proyecto', 30, '%'], ['bd', 'Beta de la deuda del proyecto', 0.1], ['tc', 'Impuesto corporativo', 35, '%']],
+  run(v, f) { const rs = v.rows.filter(r => r.length >= 3).map(r => { const be = f.num(r[1]), de = f.num(r[2]), bd = r[3] !== undefined ? f.num(r[3]) : 0, wE = 1 / (1 + de); return { n: r[0], be, de, bd, wE, bu: wE * be + (1 - wE) * bd }; });
+    const bu = rs.reduce((s, r) => s + r.bu, 0) / rs.length, ru = v.rf + bu * v.mrp, de = v.d / (1 - v.d), be = bu + de * (bu - v.bd), re = v.rf + be * v.mrp, rd = v.rf + v.bd * v.mrp, w1 = (1 - v.d) * re + v.d * rd * (1 - v.tc), w2 = ru - v.d * v.tc * rd;
+    return { res: [['WACC del proyecto', f.p(w1), 1], ['βU promedio', f.n(bu, 3)], ['rU', f.p(ru)], ['βE del proyecto', f.n(be, 3)], ['rE', f.p(re)], ['rD', f.p(rd)]],
+      table: { head: ['Empresa', 'βE', 'D/E', 'βD', 'E/V', 'βU'], rows: rs.map(r => [r.n, f.n(r.be), f.n(r.de), f.n(r.bd), f.p(r.wE, 0), f.n(r.bu, 3)]) },
+      steps: [`βU = promedio = ${f.n(bu, 3)}; rU = ${f.p(v.rf)} + ${f.n(bu, 3)}×${f.p(v.mrp)} = ${f.p(ru)}`, `D/E = ${f.n(v.d)}/${f.n(1 - v.d)} = ${f.n(de, 4)}; βE = ${f.n(bu, 3)} + ${f.n(de, 4)}×(${f.n(bu, 3)} − ${f.n(v.bd)}) = ${f.n(be, 3)}`, `rE = ${f.p(v.rf)} + ${f.n(be, 3)}×${f.p(v.mrp)} = ${f.p(re)}; rD = ${f.p(v.rf)} + ${f.n(v.bd)}×${f.p(v.mrp)} = ${f.p(rd)}`, `WACC (18.1) = ${f.p(1 - v.d, 0)}×${f.p(re)} + ${f.p(v.d, 0)}×${f.p(rd)}×(1 − ${f.p(v.tc, 0)}) = ${f.p(w1)}`, `WACC (18.11) = ${f.p(ru)} − ${f.n(v.d)}×${f.n(v.tc)}×${f.p(rd)} = ${f.p(w2)}`] }; } },
+
+{ id: 'c1_ffc', cls: 1, t: 'Costo de capital con Fama-French-Carhart (ec. 13.10)',
+  tex: R`E[R_s]=r_f+\beta^{Mkt}(E[R_M]-r_f)+\beta^{PMG}E[R_{PMG}]+\beta^{AMB}E[R_{AMB}]+\beta^{M1AP}E[R_{M1AP}]`,
+  in: [['b1', 'β Mkt', 0.158], ['b2', 'β PMG (SMB)', 0.302], ['b3', 'β AMB (HML)', 0.497], ['b4', 'β M1AP (momentum)', -0.276], ['p1', 'Prima mensual Mkt − rf', 0.64, '%'], ['p2', 'Prima mensual PMG', 0.17, '%'], ['p3', 'Prima mensual AMB', 0.53, '%'], ['p4', 'Prima mensual M1AP', 0.76, '%'], ['rf', 'Tasa libre de riesgo anual', 5, '%']],
+  run(v, f) { const rfm = v.rf / 12, c = [v.b1 * v.p1, v.b2 * v.p2, v.b3 * v.p3, v.b4 * v.p4], m = rfm + c.reduce((a, b) => a + b, 0);
+    return { res: [['Costo de capital anual', f.p(m * 12), 1], ['Rendimiento mensual', f.p(m, 3)], ['rf + factor de mercado (anual)', f.p((rfm + c[0]) * 12)]],
+      steps: [`rf mensual = ${f.p(v.rf)}/12 = ${f.p(rfm, 3)}`, ...['Mkt', 'PMG', 'AMB', 'M1AP'].map((k, i) => `${k}: ${f.n([v.b1, v.b2, v.b3, v.b4][i], 3)} × ${f.p([v.p1, v.p2, v.p3, v.p4][i])} = ${f.p(c[i], 3)}`), `Anual = ${f.p(m, 3)} × 12 = ${f.p(m * 12)}`],
+      note: 'PMG, AMB y M1AP son carteras autofinanciadas: su rendimiento esperado ya es una prima (no se resta rf).' }; } },
+
+{ id: 'c1_unatasa', cls: 1, t: 'Tasa única de la empresa vs. tasa del proyecto',
+  tex: R`r_{proy}=r_f+\beta_{proy}(E[R_M]-r_f)`,
+  in: [['rf', 'Tasa libre de riesgo', 4, '%'], ['mrp', 'Prima del mercado', 6, '%'], ['be', 'Beta promedio de la empresa', 1], ['bp', 'Beta del proyecto', 1.6], ['tir', 'TIR esperada del proyecto', 12, '%']],
+  run(v, f) { const re = v.rf + v.be * v.mrp, rp = v.rf + v.bp * v.mrp, a1 = v.tir > re, a2 = v.tir > rp;
+    return { res: [['Costo de capital del proyecto', f.p(rp), 1], ['Tasa de la empresa', f.p(re)], ['TIR − costo del proyecto', f.pp(v.tir - rp)]],
+      note: a1 === a2 ? `Ambas tasas llevan a la misma decisión: ${a2 ? 'aceptar' : 'rechazar'}.` : a1 ? 'Aceptación equivocada: con la tasa de la empresa se acepta un proyecto de VPN negativo (proyecto más riesgoso que el promedio).' : 'Rechazo equivocado: con la tasa de la empresa se rechaza un proyecto de VPN positivo (proyecto menos riesgoso que el promedio).' }; } },
+
+{ id: 'c1_sens', cls: 1, t: 'Sensibilidad del valor a la tasa de descuento',
+  tex: R`V=\frac{FC_1}{r-g}`,
+  in: [['fc', 'Flujo del próximo año', 100], ['r', 'Costo de capital', 10, '%'], ['g', 'Crecimiento a perpetuidad', 3, '%']],
+  run(v, f) { const V = r => v.fc / (r - v.g), c = V(v.r);
+    return { res: [['Valor', f.n(c, 0), 1]], table: { head: ['Tasa', 'Valor', 'Cambio'], rows: [-0.01, 0, 0.01].map(d => [f.p(v.r + d, 1), f.n(V(v.r + d), 0), d ? f.p(V(v.r + d) / c - 1, 1) : '—']) } }; } },
+
+/* ================= CLASE 2 ================= */
+{ id: 'c2_wacc', cls: 2, t: 'Explorador del WACC con financiación corporativa (Colombia)',
+  tex: R`WACC_{COP}=\tfrac{E}{D+E}r_{E,COP}+\tfrac{D}{D+E}r_{D,COP}(1-t_x)`,
+  in: [['pol', 'Política de financiación', 'base', 'sel', [['base', 'Caso base: mantener estructura'], ['emp', 'Alternativa: empresa con el proyecto'], ['inc', 'Alternativa: deuda incremental (Berk-DeMarzo)']]],
+    ['f', 'Parte de la inversión con deuda f (solo alternativas)', 80, '%'],
+    ['met', 'Forma de llegar a tasas en pesos', 'usd', 'sel', [['usd', 'En dólares con riesgo país (Tesoro + EMBI + inflación)'], ['tes', 'A partir de los TES']]],
+    ['D0', 'Deuda de la empresa D0', 400000], ['E0', 'Equity de la empresa E0', 600000], ['mg', 'Margen de la deuda sobre la soberana', 1.10, '%'], ['tx', 'Tasa de impuesto', 35, '%'],
+    ['capex', 'CAPEX inicial', 180000], ['ktno', 'KTNO inicial', 20000], ['vida', 'Vida del proyecto (años)', '10', 'sel', [['5', '5 años'], ['10', '10 años'], ['15', '15 años'], ['20', '20 años']]],
+    ['t5', 'Tesoro 5 años', 4.71, '%'], ['t10', 'Tesoro 10 años', 4.92, '%'], ['t20', 'Tesoro 20 años', 5.34, '%'], ['mrp', 'Prima de mercado (Kroll)', 5, '%'], ['prp', 'Riesgo país PRP (EMBI 10 años)', 2.69, '%'], ['pc', 'Inflación LP Colombia', 3, '%'], ['pu', 'Inflación LP EE. UU.', 2, '%'],
+    ['tes5', 'TES pesos 5 años', 12.99, '%'], ['tes10', 'TES pesos 10 años', 13.24, '%'], ['teslp', 'TES pesos largo plazo', 13.24, '%'], ['i5', 'Inflación implícita 5 años', 6.21, '%'], ['i10', 'Inflación implícita 10 años', 6.24, '%'],
+    ['rows', 'Comparables: βE; D/E en %; calificación (A, BBB, BB, B, CCC, NC)', '1,10;45;BBB\n0,95;30;A\n1,25;80;BB\n1,05;55;NC\n0,90;25;A\n1,35;110;B\n1,00;40;BBB\n1,15;65;NC\n0,85;20;NC\n1,20;70;BB', 'rows']],
+  run(v, f) {
+    const vida = +v.vida, rf = vida === 5 ? v.t5 : vida === 10 ? v.t10 : vida === 15 ? (v.t10 + v.t20) / 2 : v.t20, fx = (1 + v.pc) / (1 + v.pu), PM = v.mrp * fx;
+    let rsob, inf; if (v.met === 'usd') { rsob = (1 + rf + v.prp) * fx - 1; inf = v.pc; } else { rsob = vida === 5 ? v.tes5 : vida === 10 ? v.tes10 : v.teslp; inf = vida === 5 ? v.i5 : v.i10; }
+    const rd = rsob + v.mg, bd = v.mg / PM;
+    const comps = v.rows.filter(r => r.length >= 2).map((r, i) => { const be = f.num(r[0]), de = f.num(r[1]) / 100, rt = normRating(r[2]), bdc = RATING[rt]; return { i: i + 1, be, de, rt, bdc, bu: (be + bdc * de) / (1 + de) }; });
+    const bu = comps.reduce((s, c) => s + c.bu, 0) / comps.length, I = v.capex + v.ktno;
+    const pol = p => { const ff = p === 'base' ? v.D0 / (v.D0 + v.E0) : v.f, D1 = v.D0 + ff * I, E1 = v.E0 + (1 - ff) * I, d = p === 'inc' ? ff : D1 / (D1 + E1), de = d / (1 - d), be = bu + (bu - bd) * de, re = rsob + be * PM, w = (1 - d) * re + d * rd * (1 - v.tx), wr = (1 + w) / (1 + inf) - 1; return { ff, D1, E1, d, de, be, re, w, wr }; };
+    const k = pol(v.pol), ru = rsob + bu * PM, reU = rf + k.be * v.mrp + v.prp;
+    const steps = [];
+    if (v.met === 'usd') steps.push(`r_sob = (1 + ${f.p(rf)} + ${f.p(v.prp)}) × (1+${f.p(v.pc)})/(1+${f.p(v.pu)}) − 1 = ${f.p(rsob)}`); else steps.push(`r_sob = tasa de los TES a ${vida} años = ${f.p(rsob)} (no se suma riesgo país)`);
+    steps.push(`PM_COP = ${f.p(v.mrp)} × (1+${f.p(v.pc)})/(1+${f.p(v.pu)}) = ${f.p(PM)} (la prima se escala, no se convierte)`, `r_D = ${f.p(rsob)} + ${f.p(v.mg)} = ${f.p(rd)};  β_D = ${f.p(v.mg)} / ${f.p(PM)} = ${f.n(bd, 4)}`, `β_U proyecto = promedio de ${comps.length} comparables = ${f.n(bu, 4)}`, `I = ${f.n(v.capex, 0)} + ${f.n(v.ktno, 0)} = ${f.n(I, 0)}; f = ${f.p(k.ff)} → D1 = ${f.n(k.D1, 0)}, E1 = ${f.n(k.E1, 0)}`, `d = ${f.p(k.d)}; D/E = ${f.n(k.de, 4)}`, `β_E = ${f.n(bu, 4)} + (${f.n(bu, 4)} − ${f.n(bd, 4)}) × ${f.n(k.de, 4)} = ${f.n(k.be, 4)}`);
+    if (v.met === 'usd') steps.push(`r_E,USD = ${f.p(rf)} + ${f.n(k.be, 4)}×${f.p(v.mrp)} + ${f.p(v.prp)} = ${f.p(reU)};  r_E,COP = (1+${f.p(reU)})×${f.n(fx, 5)} − 1 = ${f.p(k.re)}`); else steps.push(`r_E,COP = ${f.p(rsob)} + ${f.n(k.be, 4)}×${f.p(PM)} = ${f.p(k.re)}`);
+    steps.push(`WACC nominal = ${f.p(1 - k.d)}×${f.p(k.re)} + ${f.p(k.d)}×${f.p(rd)}×(1−${f.p(v.tx, 0)}) = ${f.p(k.w)}`, `Comprobación: r_U − d·t·r_D = ${f.p(ru)} − ${f.p(k.d)}×${f.p(v.tx, 0)}×${f.p(rd)} = ${f.p(ru - k.d * v.tx * rd)}`, `WACC real = (1+${f.p(k.w)})/(1+${f.p(inf)}) − 1 = ${f.p(k.wr)}`);
+    const P = ['base', 'emp', 'inc'].map(pol);
+    return { res: [['WACC nominal en pesos', f.p(k.w), 1], ['WACC real en pesos', f.p(k.wr)], ['β apalancado', f.n(k.be, 4)], ['Costo del capital rE', f.p(k.re)], ['Costo de la deuda rD', f.p(rd)], ['rf usada', f.p(rf)]], steps,
+      table: { head: ['Resultado', 'Caso base', 'Empresa con proyecto', 'Deuda incremental'], rows: [['d', ...P.map(x => f.p(x.d))], ['D/E', ...P.map(x => f.n(x.de, 4))], ['βE', ...P.map(x => f.n(x.be, 4))], ['rE COP', ...P.map(x => f.p(x.re))], ['WACC nominal', ...P.map(x => f.p(x.w))], ['WACC real', ...P.map(x => f.p(x.wr))]] },
+      table2: { head: ['#', 'βE', 'D/E', 'Calif.', 'βD', 'βU'], rows: comps.map(c => [c.i, f.n(c.be), f.p(c.de, 0), c.rt === 'NC' ? 'No se conoce' : c.rt, f.n(c.bdc), f.n(c.bu, 4)]) },
+      note: 'Más deuda sube βE y rE, pero baja el WACC (deuda barata y deducible); aquí el margen de la deuda no sube solo con el apalancamiento. El WACC real de la forma TES se deflacta con la inflación implícita.' };
+  } },
+
+/* ================= CLASE 3 ================= */
+{ id: 'c3_fcl', cls: 3, t: 'Flujo de caja libre (FCL)',
+  tex: R`FCL=EBIT(1-t)+D\&A-\Delta KTNO-CAPEX,\quad \Delta KTNO=\Delta CxC+\Delta Inv-\Delta CxP`,
+  in: [['ebit', 'EBIT (UAII)', 1000], ['t', 'Tasa de impuesto', 35, '%'], ['da', 'Depreciación y amortización', 200], ['cxc', 'Δ Cuentas por cobrar', 50], ['inv', 'Δ Inventario', 30], ['cxp', 'Δ Cuentas por pagar', 20], ['capex', 'CAPEX', 300]],
+  ex: 'Valores de ejemplo propios: reemplácelos por los del ejercicio.',
+  run(v, f) { const nopat = v.ebit * (1 - v.t), dk = v.cxc + v.inv - v.cxp, fcl = nopat + v.da - dk - v.capex;
+    return { res: [['FCL', f.n(fcl), 1], ['EBIT(1−t)', f.n(nopat)], ['ΔKTNO', f.n(dk)], ['Escudo de la depreciación τ·D&A', f.n(v.t * v.da)]],
+      steps: [`EBIT(1−t) = ${f.n(v.ebit)} × (1 − ${f.p(v.t, 0)}) = ${f.n(nopat)}`, `ΔKTNO = ${f.n(v.cxc)} + ${f.n(v.inv)} − ${f.n(v.cxp)} = ${f.n(dk)}`, `FCL = ${f.n(nopat)} + ${f.n(v.da)} − ${f.n(dk)} − ${f.n(v.capex)} = ${f.n(fcl)}`],
+      note: 'No se restan intereses (el efecto de la deuda va en la tasa). Excluir costos hundidos; incluir costos de oportunidad y externalidades (canibalización).' }; } },
+
+{ id: 'c3_lab', cls: 3, t: 'Laboratorio de flujos: VPN, TIR (todas), MTIR, PR, IR y anualidad equivalente',
+  tex: R`VPN=\sum_t\frac{FC_t}{(1+r)^t}\quad MTIR=\left(\frac{VF_{pos}}{VP_{neg}}\right)^{1/T}-1`,
+  in: [['cf', 'Flujos desde el año 0 (separe con espacio o ;  — use 18*4 para repetir)', '1000000 -500000*3', 'list'], ['r', 'Costo de capital r', 10, '%'], ['rf', 'Tasa de financiación (MTIR)', 10, '%'], ['rr', 'Tasa de reinversión (MTIR)', 10, '%'], ['N', 'Plazo máximo para el período de recuperación', 5]],
+  presets: [['Libro: anticipo (TIR invertida)', { cf: '1000000 -500000*3' }], ['Dos TIR / MTIR', { cf: '550000 -500000*3 1000000' }], ['RFX de Avco', { cf: '-28 18*4', r: 8 }], ['Grande', { cf: '-50 25*3' }], ['Proyecto A', { cf: '-100 90 30', r: 8 }], ['Proyecto B', { cf: '-100 10 120', r: 8 }]],
+  run(v, f) { const cf = v.cf, T = cf.length - 1, V = npv(v.r, cf), irr = irrAll(cf), sc = signChanges(cf);
+    const vpn = cf.reduce((s, c, t) => s + (c < 0 ? -c / pw(1 + v.rf, t) : 0), 0), vfp = cf.reduce((s, c, t) => s + (c > 0 ? c * pw(1 + v.rr, T - t) : 0), 0), mtir = vpn > 0 && T > 0 ? pw(vfp / vpn, 1 / T) - 1 : NaN;
+    let pr = null, prd = null, acc = 0, accd = 0;
+    for (let t = 0; t <= T; t++) { const pa = acc, pd = accd; acc += cf[t]; accd += cf[t] / pw(1 + v.r, t); if (t > 0 && pr === null && pa < 0 && acc >= 0) pr = t - 1 + (-pa) / cf[t]; if (t > 0 && prd === null && pd < 0 && accd >= 0) prd = t - 1 + (-pd) / (cf[t] / pw(1 + v.r, t)); }
+    const I0 = cf[0] < 0 ? -cf[0] : NaN, ir = V / I0, eaa = T > 0 ? V / ann(v.r, T) : NaN;
+    let dec = cf[0] > 0 ? 'Flujos positivos primero: la TIR es un costo; la regla se invierte (aceptar si TIR < r).' : sc > 1 ? 'Más de un cambio de signo: puede haber varias TIR o ninguna; use el VPN.' : 'Patrón convencional: la regla de la TIR coincide con el VPN.';
+    const pts = []; const hi = Math.max(0.3, ...irr.filter(x => x < 3).map(x => x * 1.5)); for (let i = 0; i <= 60; i++) { const r = -0.0 + hi * i / 60; pts.push([r, npv(r, cf)]); }
+    return { res: [['VPN', f.n(V), 1], ['TIR', irr.length ? irr.map(x => f.p(x)).join(' y ') : 'no existe'], ['Cambios de signo', sc], ['MTIR', isNaN(mtir) ? '—' : f.p(mtir)], ['PR simple', pr === null ? 'no se recupera' : f.n(pr, 2) + ' años'], ['PR descontado', prd === null ? 'no se recupera' : f.n(prd, 2) + ' años'], ['Índice de rentabilidad VPN/I0', isNaN(ir) ? '—' : f.n(ir, 3)], ['Anualidad equivalente', f.n(eaa)]],
+      steps: [`VPN a ${f.p(v.r)} = ${cf.map((c, t) => `${f.n(c, 0)}/(1+r)^${t}`).slice(0, 6).join(' + ')}${T > 5 ? ' + …' : ''} = ${f.n(V)}`, `MTIR: VP de negativos a ${f.p(v.rf)} = ${f.n(vpn)}; VF de positivos a ${f.p(v.rr)} en año ${T} = ${f.n(vfp)}`, `Anualidad equivalente = VPN / factor de anualidad(${f.p(v.r)}, ${T}) = ${f.n(V)} / ${f.n(ann(v.r, T), 4)} = ${f.n(eaa)}`, pr !== null ? `PR ${pr <= v.N ? '≤' : '>'} N = ${v.N}: regla del PR ${pr <= v.N ? 'acepta' : 'rechaza'}` : 'PR: no se recupera la inversión'],
+      chart: { x: 'Costo de capital', y: 'VPN', xf: 'p', series: [{ n: 'VPN(r)', p: pts }], vline: v.r }, note: dec }; } },
+
+{ id: 'c3_excl', cls: 3, t: 'Proyectos excluyentes: VPN, TIR incremental y tasa de cruce',
+  tex: R`TIR_{inc}:\ VPN(FC_{grande}-FC_{peque\tilde no})=0`,
+  in: [['a', 'Flujos del proyecto grande (A)', '-50 25*3', 'list'], ['b', 'Flujos del proyecto pequeño (B)', '-10 6*3', 'list'], ['r', 'Costo de capital', 10, '%']],
+  presets: [['Grande vs. Pequeño', { a: '-50 25*3', b: '-10 6*3', r: 10 }], ['Timing: B vs. A', { a: '-100 10 120', b: '-100 90 30', r: 8 }]],
+  run(v, f) { const n = Math.max(v.a.length, v.b.length), A = Array.from({ length: n }, (_, i) => v.a[i] || 0), B = Array.from({ length: n }, (_, i) => v.b[i] || 0), Dd = A.map((x, i) => x - B[i]);
+    const va = npv(v.r, A), vb = npv(v.r, B), ia = irrAll(A), ib = irrAll(B), id = irrAll(Dd);
+    const pts = k => { const o = []; for (let i = 0; i <= 50; i++) { const r = 0.4 * i / 50; o.push([r, npv(r, k)]); } return o; };
+    return { res: [['Escoger', va >= vb ? 'Proyecto A (grande)' : 'Proyecto B', 1], ['VPN A', f.n(va)], ['VPN B', f.n(vb)], ['TIR A', ia.map(x => f.p(x)).join(', ') || '—'], ['TIR B', ib.map(x => f.p(x)).join(', ') || '—'], ['TIR incremental (A − B) = cruce de Fisher', id.map(x => f.p(x)).join(', ') || 'no existe']],
+      steps: [`Diferencia A − B: ${Dd.map(x => f.n(x)).join('; ')}`, id.length ? `Si r < ${f.p(id[0])} gana el de mayor VPN a tasas bajas; por encima se invierte el orden.` : 'Los perfiles no se cruzan.'],
+      chart: { x: 'Costo de capital', y: 'VPN', xf: 'p', series: [{ n: 'A', p: pts(A) }, { n: 'B', p: pts(B) }], vline: v.r }, note: 'Con excluyentes, nunca compare TIR contra TIR: escoja el mayor VPN (mismo horizonte y tasa por riesgo).' }; } },
+
+{ id: 'c3_perp', cls: 3, t: 'Perpetuidad creciente y punto de equilibrio',
+  tex: R`VPN=-I_0+\frac{FCL_1}{r-g}\quad TIR=\frac{FCL_1}{I_0}+g\quad PR=\frac{I_0}{FCL}`,
+  in: [['I', 'Inversión I0', 250], ['c', 'FCL año 1', 35], ['g', 'Crecimiento g', 0, '%'], ['r', 'Costo de capital r', 10, '%'], ['N', 'Plazo máximo N (PR)', 5]],
+  presets: [['Perpetuidad de la lectura', { I: 250, c: 35, g: 0, r: 10 }], ['Proyecto I (creciente)', { I: 300000, c: 63000, g: 3, r: 8 }], ['Proyecto II (creciente)', { I: 400000, c: 80000, g: 3, r: 8 }]],
+  run(v, f) { const V = -v.I + v.c / (v.r - v.g), tir = v.c / v.I + v.g, pr = v.I / v.c;
+    return { res: [['VPN', f.n(V), 1], ['TIR', f.p(tir)], ['FCL de equilibrio (VPN=0)', f.n(v.I * (v.r - v.g))], ['r de equilibrio', f.p(tir)], ['Inversión de equilibrio', f.n(v.c / (v.r - v.g))], ['PR (sin crecimiento)', f.n(pr, 2) + ' años']],
+      steps: [`VPN = −${f.n(v.I)} + ${f.n(v.c)}/(${f.p(v.r)} − ${f.p(v.g)}) = ${f.n(V)}`, `TIR = ${f.n(v.c)}/${f.n(v.I)} + ${f.p(v.g)} = ${f.p(tir)}`, `PR ${pr <= v.N ? '≤' : '>'} N = ${v.N}: el PR ${pr <= v.N ? 'acepta' : 'rechaza'} un proyecto con VPN ${V >= 0 ? 'positivo' : 'negativo'}`] }; } },
+
+{ id: 'c3_vea', cls: 3, t: 'Valor económico agregado (VEA) año por año',
+  tex: R`VEA_n=C_n-r\,I_{n-1}-Dep_n\qquad \sum\frac{VEA_n}{(1+r)^n}=VPN`,
+  in: [['I', 'Inversión inicial', 300], ['C', 'Flujo operativo anual C', 75], ['n', 'Vida del activo (años, depreciación en línea recta)', 5], ['r', 'Costo de capital', 7, '%']],
+  run(v, f) { const dep = v.I / v.n; let rows = [], pv = 0, cap = v.I; for (let t = 1; t <= v.n; t++) { const vea = v.C - v.r * cap - dep; pv += vea / pw(1 + v.r, t); rows.push([t, f.n(cap), f.n(v.C), f.n(v.r * cap), f.n(dep), f.n(vea)]); cap -= dep; }
+    const V = -v.I + v.C * ann(v.r, v.n);
+    return { res: [['VP de los VEA', f.n(pv), 1], ['VPN del proyecto', f.n(V)]], table: { head: ['Año', 'Capital I(n−1)', 'C', 'Cargo r·I', 'Depreciación', 'VEA'], rows }, note: 'El VP de los VEA es igual al VPN. Un VEA negativo en los primeros años no implica rechazar.' }; } },
+
+{ id: 'c3_ir', cls: 3, t: 'Racionamiento de capital: índice de rentabilidad vs. óptimo',
+  tex: R`IR=\frac{VPN}{\text{Recurso consumido}}`,
+  in: [['rows', 'Proyectos: nombre; VPN; recurso (inversión, ingenieros…)', 'I;110;100\nII;70;50\nIII;60;50', 'rows'], ['B', 'Presupuesto / recurso disponible', 100]],
+  run(v, f) { const P = v.rows.filter(r => r.length >= 3).map(r => ({ n: r[0], v: f.num(r[1]), c: f.num(r[2]) })).map(p => ({ ...p, ir: p.v / p.c }));
+    const s = [...P].sort((a, b) => b.ir - a.ir); let used = 0, pick = new Set(); for (const p of s) { if (used + p.c <= v.B + 1e-9) { pick.add(p.n); used += p.c; } else break; }
+    let best = 0, bm = 0; const n = Math.min(P.length, 20); for (let m = 0; m < (1 << n); m++) { let c = 0, val = 0; for (let i = 0; i < n; i++) if (m >> i & 1) { c += P[i].c; val += P[i].v; } if (c <= v.B + 1e-9 && val > best) { best = val; bm = m; } }
+    const opt = new Set(P.filter((_, i) => bm >> i & 1).map(p => p.n)), vir = P.filter(p => pick.has(p.n)).reduce((a, p) => a + p.v, 0);
+    return { res: [['VPN óptimo', f.n(best), 1], ['VPN por orden de IR', f.n(vir)], ['Recurso usado por IR', f.n(used)]], table: { head: ['Proyecto', 'VPN', 'Recurso', 'IR', 'Por IR', 'Óptimo'], rows: s.map(p => [p.n, f.n(p.v), f.n(p.c), f.n(p.ir, 3), pick.has(p.n) ? 'Sí' : 'No', opt.has(p.n) ? 'Sí' : 'No']) },
+      note: best > vir + 1e-9 ? 'El orden por IR no da la mejor combinación (indivisibilidades): mande el óptimo.' : 'El orden por IR llega a la mejor combinación.' }; } },
+
+{ id: 'c3_ajustes', cls: 3, t: 'Ajustes al FCL: valor de rescate después de impuestos y valor de continuación',
+  tex: R`Rescate=P_{venta}-\tau_c(P_{venta}-VL)\qquad VC_T=\frac{FCL_{T+1}}{r-g}`,
+  in: [['p', 'Precio de venta del activo', 50], ['vl', 'Valor en libros', 30], ['tc', 'Impuesto', 35, '%'], ['fc', 'FCL del año T+1 (continuación)', 1.3], ['r', 'Costo de capital', 10, '%'], ['g', 'Crecimiento a largo plazo', 5, '%']],
+  ex: 'Rescate: valores de ejemplo propios. Continuación: 1,30/(0,10 − 0,05) = 26 de la lectura.',
+  run(v, f) { const gc = v.p - v.vl, res = v.p - v.tc * gc, vc = v.fc / (v.r - v.g);
+    return { res: [['Flujo de rescate después de impuestos', f.n(res), 1], ['Impuesto sobre la ganancia', f.n(v.tc * gc)], ['Valor de continuación', f.n(vc)]], steps: [`Ganancia = ${f.n(v.p)} − ${f.n(v.vl)} = ${f.n(gc)}; rescate = ${f.n(v.p)} − ${f.p(v.tc, 0)}×${f.n(gc)} = ${f.n(res)}`, `VC = ${f.n(v.fc)}/(${f.p(v.r)} − ${f.p(v.g)}) = ${f.n(vc)}`] }; } },
+
+/* ================= CLASE 4 ================= */
+{ id: 'c4_tres', cls: 4, t: 'Tres métodos (WACC, APV, flujo al patrimonio) con razón D/V objetivo',
+  tex: R`r_{wacc}=r_U-d\tau_cr_D\quad V^L=V^U+VP(\tau_c r_D D_{t-1})_{@r_U}\quad FCP=FCL-(1-\tau_c)Int+\Delta D`,
+  in: [['cf', 'FCL desde el año 0 (año 0 = inversión)', '-28 18*4', 'list'], ['d', 'Razón D/V objetivo', 50, '%'], ['ru', 'Costo de capital de los activos rU', 8, '%'], ['rd', 'Costo de la deuda rD', 6, '%'], ['tc', 'Impuesto corporativo', 40, '%']],
+  run(v, f) { const cf = v.cf, T = cf.length - 1, w = v.ru - v.d * v.tc * v.rd, de = v.d / (1 - v.d), re = v.ru + de * (v.ru - v.rd);
+    const VL = Array(T + 1).fill(0), VU = Array(T + 1).fill(0), Ts = Array(T + 1).fill(0), D = Array(T + 1).fill(0), Int = Array(T + 1).fill(0), FCP = Array(T + 1).fill(0), E = Array(T + 1).fill(0);
+    for (let t = T - 1; t >= 0; t--) { VL[t] = (cf[t + 1] + VL[t + 1]) / (1 + w); VU[t] = (cf[t + 1] + VU[t + 1]) / (1 + v.ru); }
+    for (let t = 0; t <= T; t++) { D[t] = v.d * VL[t]; if (t > 0) Int[t] = v.rd * D[t - 1]; }
+    for (let t = T - 1; t >= 0; t--) Ts[t] = (v.tc * Int[t + 1] + Ts[t + 1]) / (1 + v.ru);
+    for (let t = 0; t <= T; t++) FCP[t] = t === 0 ? cf[0] + D[0] : cf[t] - (1 - v.tc) * Int[t] + (D[t] - D[t - 1]);
+    for (let t = T - 1; t >= 0; t--) E[t] = (FCP[t + 1] + E[t + 1]) / (1 + re);
+    const rows = [['FCL', ...cf], ['V^L (WACC)', ...VL], ['Deuda D = d·V^L', ...D], ['Intereses rD·D(t−1)', ...Int], ['Escudo τ·Int', ...Int.map(x => x * v.tc)], ['V^U', ...VU], ['VP escudo (a rU)', ...Ts], ['FCP', ...FCP], ['E', ...E]].map(r => [r[0], ...r.slice(1).map(x => f.n(x))]);
+    return { res: [['VPN', f.n(VL[0] + cf[0]), 1], ['V^L (WACC)', f.n(VL[0])], ['V^U + VP escudo (APV)', `${f.n(VU[0])} + ${f.n(Ts[0])} = ${f.n(VU[0] + Ts[0])}`], ['VPN por FCP', f.n(FCP[0] + E[0])], ['rwacc', f.p(w)], ['rE', f.p(re)]],
+      steps: [`rwacc = ${f.p(v.ru)} − ${f.n(v.d)}×${f.n(v.tc)}×${f.p(v.rd)} = ${f.p(w)}  (= E/V·rE + D/V·rD(1−τ))`, `rE = ${f.p(v.ru)} + ${f.n(de, 4)}×(${f.p(v.ru)} − ${f.p(v.rd)}) = ${f.p(re)}`, `Con razón objetivo el escudo tiene el riesgo de los activos: se descuenta a rU.`, `FCP: VPN = FCP0 + E0 = ${f.n(FCP[0])} + ${f.n(E[0])} = ${f.n(FCP[0] + E[0])}`],
+      table: { head: ['Concepto', ...cf.map((_, t) => 'Año ' + t)], rows } }; } },
+
+{ id: 'c4_perp', cls: 4, t: 'Tres métodos en una perpetuidad con crecimiento (adquisición)',
+  tex: R`V^L=\frac{FCL_1}{r_{wacc}-g}\quad V^U=\frac{FCL_1}{r_U-g}\quad VP(escudo)=\frac{\tau_cr_DD}{r_U-g}`,
+  in: [['fc', 'FCL año 1', 3.8], ['g', 'Crecimiento', 3, '%'], ['P', 'Precio de compra', 80], ['d', 'Razón D/V', 50, '%'], ['ru', 'rU', 8, '%'], ['rd', 'rD', 6, '%'], ['tc', 'Impuesto', 40, '%']],
+  run(v, f) { const w = v.ru - v.d * v.tc * v.rd, VL = v.fc / (w - v.g), VU = v.fc / (v.ru - v.g), D = v.d * VL, Ts = v.tc * v.rd * D / (v.ru - v.g), re = v.ru + v.d / (1 - v.d) * (v.ru - v.rd), fcp = v.fc - (1 - v.tc) * v.rd * D + v.g * D, E = fcp / (re - v.g);
+    return { res: [['VPN', f.n(VL - v.P), 1], ['V^L (WACC)', f.n(VL)], ['APV: V^U + escudo', `${f.n(VU)} + ${f.n(Ts)} = ${f.n(VU + Ts)}`], ['FCP: E', f.n(E)], ['VPN FCP = E − (P − D)', f.n(E - (v.P - D))]],
+      steps: [`rwacc = ${f.p(w)}; V^L = ${f.n(v.fc)}/(${f.p(w)} − ${f.p(v.g)}) = ${f.n(VL)}; D = ${f.n(D)}`, `Escudo año 1 = ${f.n(v.tc)}×${f.p(v.rd)}×${f.n(D)} = ${f.n(v.tc * v.rd * D)}, crece a g`, `FCP1 = ${f.n(v.fc)} − (1−${f.n(v.tc)})×${f.p(v.rd)}×${f.n(D)} + ${f.p(v.g)}×${f.n(D)} = ${f.n(fcp)}; rE = ${f.p(re)}; E = ${f.n(fcp)}/(${f.p(re)} − ${f.p(v.g)}) = ${f.n(E)}`] }; } },
+
+{ id: 'c4_relev', cls: 4, t: 'Recalcular el WACC con otro apalancamiento',
+  tex: R`r_U=\tfrac EV r_E+\tfrac DV r_D\ \to\ r_E'=r_U+\tfrac{D'}{E'}(r_U-r_D')\ \to\ r_{wacc}'=r_U-d'\tau_c r_D'`,
+  in: [['re', 'rE actual', 12, '%'], ['rd', 'rD actual', 6.67, '%'], ['d', 'D/V actual', 25, '%'], ['tc', 'Impuesto', 40, '%'], ['d2', 'Nueva D/V', 50, '%'], ['rd2', 'rD con la nueva deuda', 7.34, '%']],
+  run(v, f) { const w0 = (1 - v.d) * v.re + v.d * v.rd * (1 - v.tc), ru = (1 - v.d) * v.re + v.d * v.rd, re2 = ru + v.d2 / (1 - v.d2) * (ru - v.rd2), w2 = (1 - v.d2) * re2 + v.d2 * v.rd2 * (1 - v.tc), bad = (1 - v.d2) * v.re + v.d2 * v.rd * (1 - v.tc);
+    return { res: [['WACC correcto', f.p(w2), 1], ['WACC actual', f.p(w0)], ['Atajo erróneo (solo ponderaciones)', f.p(bad)], ['rU', f.p(ru)], ['rE nuevo', f.p(re2)]],
+      steps: [`rU = ${f.p(1 - v.d, 0)}×${f.p(v.re)} + ${f.p(v.d, 0)}×${f.p(v.rd)} = ${f.p(ru)}`, `rE' = ${f.p(ru)} + ${f.n(v.d2 / (1 - v.d2), 4)}×(${f.p(ru)} − ${f.p(v.rd2)}) = ${f.p(re2)}`, `WACC' = ${f.p(1 - v.d2, 0)}×${f.p(re2)} + ${f.p(v.d2, 0)}×${f.p(v.rd2)}×(1−${f.p(v.tc, 0)}) = ${f.p(w2)} = rU − d'τ rD' = ${f.p(ru - v.d2 * v.tc * v.rd2)}`], note: 'Cambiar solo las ponderaciones subestima el WACC porque deja quietos rE y rD, que suben con la deuda.' }; } },
+
+{ id: 'c4_pol', cls: 4, t: 'APV con otras políticas de deuda: objetivo, programa fijo y cobertura de intereses',
+  tex: R`\text{Fija: }VP(\tau_cr_DD_{t-1})_{@r_D}\qquad \text{Cobertura }k:\ V^L=(1+\tau_ck)V^U`,
+  in: [['cf', 'FCL desde el año 0', '-28 18*4', 'list'], ['ru', 'rU', 8, '%'], ['rd', 'rD', 6, '%'], ['tc', 'Impuesto', 40, '%'], ['d', 'Razón D/V objetivo', 50, '%'], ['Ds', 'Programa fijo: deuda al final de los años 0,1,2… (el resto 0)', '30,625 20 10 0', 'list'], ['k', 'Cobertura: interés como % del FCL', 20, '%']],
+  run(v, f) { const cf = v.cf, T = cf.length - 1, w = v.ru - v.d * v.tc * v.rd; let VL = 0, VU = 0; const VLt = Array(T + 1).fill(0), VUt = Array(T + 1).fill(0); for (let t = T - 1; t >= 0; t--) { VLt[t] = (cf[t + 1] + VLt[t + 1]) / (1 + w); VUt[t] = (cf[t + 1] + VUt[t + 1]) / (1 + v.ru); } VL = VLt[0]; VU = VUt[0];
+    let tsF = 0; const rows = []; for (let t = 1; t <= T; t++) { const Dp = v.Ds[t - 1] || 0, es = v.tc * v.rd * Dp; tsF += es / pw(1 + v.rd, t); rows.push([t, f.n(Dp), f.n(v.rd * Dp), f.n(es)]); }
+    const tsK = v.tc * v.k * VU;
+    return { res: [['V^L razón objetivo', f.n(VL), 1], ['V^L programa fijo', f.n(VU + tsF)], ['V^L cobertura k', f.n(VU + tsK)], ['V^U', f.n(VU)]],
+      table: { head: ['Política', 'Tasa del escudo', 'VP escudo', 'V^L', 'VPN'], rows: [['Razón D/V objetivo', 'rU', f.n(VL - VU), f.n(VL), f.n(VL + cf[0])], ['Programa fijo', 'rD', f.n(tsF), f.n(VU + tsF), f.n(VU + tsF + cf[0])], ['Cobertura constante', 'rU', f.n(tsK), f.n(VU + tsK), f.n(VU + tsK + cf[0])]] },
+      table2: { head: ['Año', 'Deuda al inicio', 'Intereses', 'Escudo'], rows },
+      note: 'Deuda predeterminada ⇒ escudo seguro ⇒ se descuenta a rD. Deuda que sigue al valor o al FCL ⇒ riesgo de los activos ⇒ rU.' }; } },
+
+{ id: 'c4_freq', cls: 4, t: 'Frecuencia de ajuste de la deuda (continuo, anual, permanente)',
+  tex: R`r_{wacc}=r_U-d\tau_c[r_D+\phi(r_U-r_D)],\ \phi=\frac{T^s}{\tau_cD}\quad \text{anual: }\phi=\frac{r_D}{1+r_D}`,
+  in: [['fc', 'FCL del próximo año', 7.36], ['g', 'Crecimiento', 4, '%'], ['ru', 'rU', 12, '%'], ['rd', 'rD', 5, '%'], ['tc', 'Impuesto', 40, '%'], ['D', 'Deuda actual', 30]],
+  run(v, f) { const VU = v.fc / (v.ru - v.g), es = v.tc * v.rd * v.D, t1 = es / (v.ru - v.g), t2 = t1 * (1 + v.ru) / (1 + v.rd), t3 = v.tc * v.D;
+    const row = (n, ts, phi) => { const VL = VU + ts, d = v.D / VL, w = v.ru - d * v.tc * (v.rd + phi * (v.ru - v.rd)); return [n, f.n(phi, 3), f.n(ts), f.n(VL), f.p(d, 1), f.p(w), phi < 1 ? f.n(v.fc / (w - v.g)) : 'no aplica']; };
+    return { res: [['V^U', f.n(VU), 1], ['V^L ajuste continuo', f.n(VU + t1)], ['V^L ajuste anual', f.n(VU + t2)], ['V^L deuda permanente', f.n(VU + t3)]],
+      table: { head: ['Ajuste', 'φ', 'VP escudo', 'V^L (APV)', 'd', 'rwacc', 'FCL/(rwacc−g)'], rows: [row('Continuo', t1, 0), row('Anual', t2, v.rd / (1 + v.rd)), row('Permanente', t3, 1)] },
+      note: 'Con ajuste anual el escudo del primer año ya se conoce y se descuenta a rD; los siguientes a rU. Factor (1+rU)/(1+rD).' }; } },
+
+{ id: 'c4_perso', cls: 4, t: 'Impuestos personales: rD*, τ* y APV',
+  tex: R`r_D^*=r_D\frac{1-\tau_i}{1-\tau_e}\quad \tau^*=1-\frac{(1-\tau_c)(1-\tau_e)}{1-\tau_i}`,
+  in: [['re', 'rE', 14.4, '%'], ['rd', 'rD', 6, '%'], ['d', 'D/V', 50, '%'], ['tc', 'τc', 40, '%'], ['ti', 'τi intereses', 40, '%'], ['te', 'τe acciones', 20, '%'], ['fc', 'FCL año 1', 4], ['g', 'Crecimiento', 4, '%']],
+  run(v, f) { const rds = v.rd * (1 - v.ti) / (1 - v.te), ru = (1 - v.d) * v.re + v.d * rds, ts = 1 - (1 - v.tc) * (1 - v.te) / (1 - v.ti), w = (1 - v.d) * v.re + v.d * v.rd * (1 - v.tc), VL = v.fc / (w - v.g), VU = v.fc / (ru - v.g), D = v.d * VL, esc = ts * rds * D / (ru - v.g);
+    return { res: [['V^L por WACC', f.n(VL), 1], ['V^L por APV', f.n(VU + esc)], ['rD*', f.p(rds)], ['rU', f.p(ru)], ['τ*', f.p(ts, 1)], ['rwacc', f.p(w)]], steps: [`rD* = ${f.p(v.rd)}×(1−${f.p(v.ti, 0)})/(1−${f.p(v.te, 0)}) = ${f.p(rds)}`, `rU = ${f.p(1 - v.d, 0)}×${f.p(v.re)} + ${f.p(v.d, 0)}×${f.p(rds)} = ${f.p(ru)}`, `V^U = ${f.n(v.fc)}/(${f.p(ru)} − ${f.p(v.g)}) = ${f.n(VU)}; escudo = τ*·rD*·D/(rU−g) = ${f.n(esc)}`], note: 'El WACC no usa tasas personales: ya están en rE y rD observados. El APV sí las necesita.' }; } },
+
+{ id: 'c4_prest', cls: 4, t: 'Préstamo a una tasa distinta de la justa',
+  tex: R`\Delta V=VP_{@r_{justa}}(\text{flujos del préstamo})+VP_{@r_{justa}}(\tau_c\,Int)`,
+  in: [['P', 'Principal', 100], ['c', 'Tasa que cobra', 6, '%'], ['j', 'Tasa justa', 5, '%'], ['n', 'Plazo (años, bullet)', 5], ['tc', 'Impuesto', 40, '%']],
+  run(v, f) { const a = ann(v.j, v.n), pvL = v.P - (v.P * v.c * a + v.P / pw(1 + v.j, v.n)), sh = v.tc * v.P * v.c * a, fair = v.tc * v.P * v.j * a;
+    return { res: [['Efecto total sobre el valor', f.n(pvL + sh), 1], ['VPN de los flujos del préstamo', f.n(pvL)], ['VP del escudo', f.n(sh)], ['Préstamo a tasa justa (solo escudo)', f.n(fair)]] }; } },
+
+{ id: 'c4_vc', cls: 4, t: 'Valor de continuación: múltiplo vs. flujos descontados (Ideko)',
+  tex: R`FCL_{T+1}=(1+g)EBIT_T(1-\tau_c)-g\,KTN_T-g\,AF_T\quad V_T^L=\frac{FCL_{T+1}}{r_{wacc}-g}`,
+  in: [['u', 'Utilidad neta no apalancada EBIT(1−τ) del año T', 15849], ['g', 'Crecimiento de largo plazo', 5, '%'], ['ktn', 'Capital de trabajo neto año T', 40425], ['af', 'Activos fijos año T', 69392], ['ru', 'rU', 10, '%'], ['d', 'D/V desde T', 40, '%'], ['tc', 'Impuesto', 35, '%'], ['rd', 'rD', 6.8, '%'], ['ebitda', 'EBITDA del año T', 32031], ['m', 'Múltiplo EBITDA de salida', 9.1]],
+  ex: 'EBITDA 32.031 se deduce del 8,6× implícito que reporta la lectura (275.465/8,6); reemplácelo si tiene el dato.',
+  run(v, f) { const fc = (1 + v.g) * v.u - v.g * v.ktn - v.g * v.af, w = v.ru - v.d * v.tc * v.rd, vc = fc / (w - v.g);
+    return { res: [['VC por flujos', f.n(vc, 0), 1], ['FCL T+1', f.n(fc, 0)], ['rwacc', f.p(w)], ['Múltiplo implícito', f.n(vc / v.ebitda, 1) + '×'], ['VC por múltiplo', f.n(v.ebitda * v.m, 0)]], steps: [`FCL = ${f.n(1 + v.g, 2)}×${f.n(v.u, 0)} − ${f.p(v.g)}×${f.n(v.ktn, 0)} − ${f.p(v.g)}×${f.n(v.af, 0)} = ${f.n(fc, 0)}`, `rwacc = ${f.p(v.ru)} − ${f.n(v.d)}×${f.n(v.tc)}×${f.p(v.rd)} = ${f.p(w)}`, `VC = ${f.n(fc, 0)}/(${f.p(w)} − ${f.p(v.g)}) = ${f.n(vc, 0)}`], note: 'Proyectar FCL_T×(1+g) es un error si la inversión del año T no es la de largo plazo.' }; } },
+
+{ id: 'c4_tirm', cls: 4, t: 'TIR y múltiplo del efectivo de una inversión en patrimonio',
+  tex: R`\text{Múltiplo}=\frac{\text{efectivo recibido}}{\text{efectivo invertido}}`,
+  in: [['cf', 'Flujos al inversionista desde el año 0', '-53 0 0 0 0 196', 'list']], ex: 'Flujos de ejemplo propios: escriba los del ejercicio.',
+  run(v, f) { const inv = -v.cf.filter(x => x < 0).reduce((a, b) => a + b, 0), rec = v.cf.filter(x => x > 0).reduce((a, b) => a + b, 0), irr = irrAll(v.cf);
+    return { res: [['TIR', irr.map(x => f.p(x)).join(', ') || '—', 1], ['Múltiplo del efectivo', f.n(rec / inv, 2) + '×']], note: 'El múltiplo ignora cuándo llega el efectivo; la TIR no.' }; } },
+
+/* ================= CLASE 5 ================= */
+{ id: 'c5_mm2', cls: 5, t: 'MM Proposición II sin impuestos: rE, rD y WACC',
+  tex: R`r_E=r_U+\frac DE(r_U-r_D)\qquad r_{wacc}=r_U`,
+  in: [['ru', 'rU', 12, '%'], ['rd', 'rD', 6, '%'], ['d', 'D/V', 40, '%']],
+  run(v, f) { const re = d => v.ru + d / (1 - d) * (v.ru - v.rd); const pts = []; for (let i = 0; i <= 16; i++) { const d = i * 0.05; pts.push([d, re(d)]); }
+    return { res: [['rE', f.p(re(v.d)), 1], ['WACC = rU', f.p(v.ru)], ['D/E', f.n(v.d / (1 - v.d), 4)]], steps: [`rE = ${f.p(v.ru)} + ${f.n(v.d / (1 - v.d), 4)}×(${f.p(v.ru)} − ${f.p(v.rd)}) = ${f.p(re(v.d))}`, `WACC = ${f.p(1 - v.d, 0)}×${f.p(re(v.d))} + ${f.p(v.d, 0)}×${f.p(v.rd)} = ${f.p(v.ru)}`],
+      chart: { x: 'D/V', y: 'Tasa', xf: 'p', yf: 'p', series: [{ n: 'rE', p: pts }, { n: 'WACC', p: pts.map(([d]) => [d, v.ru]) }, { n: 'rD', p: pts.map(([d]) => [d, v.rd]) }], vline: v.d } }; } },
+
+{ id: 'c5_beta', cls: 5, t: 'Desapalancar y reapalancar la beta (sin impuestos en la fórmula)',
+  tex: R`\beta_U=\tfrac EV\beta_E+\tfrac DV\beta_D\qquad \beta_E=\beta_U+\tfrac DE(\beta_U-\beta_D)`,
+  in: [['be', 'βE observada', 1.2], ['bd', 'βD', 0.1], ['d0', 'D/V observada', 30, '%'], ['d1', 'D/V objetivo', 50, '%'], ['rf', 'rf', 4, '%'], ['mrp', 'Prima del mercado', 6, '%']],
+  run(v, f) { const bu = (1 - v.d0) * v.be + v.d0 * v.bd, be2 = bu + v.d1 / (1 - v.d1) * (bu - v.bd);
+    return { res: [['βE con D/V objetivo', f.n(be2, 3), 1], ['βU', f.n(bu, 3)], ['rE observada', f.p(v.rf + v.be * v.mrp)], ['rE objetivo', f.p(v.rf + be2 * v.mrp)], ['WACC (sin impuestos) = rU', f.p(v.rf + bu * v.mrp)]], steps: [`βU = ${f.n(1 - v.d0)}×${f.n(v.be)} + ${f.n(v.d0)}×${f.n(v.bd)} = ${f.n(bu, 3)}`, `βE = ${f.n(bu, 3)} + ${f.n(v.d1 / (1 - v.d1), 3)}×(${f.n(bu, 3)} − ${f.n(v.bd)}) = ${f.n(be2, 3)}`] }; } },
+
+{ id: 'c5_arb', cls: 5, t: 'MM Proposición I: arbitraje con apalancamiento casero',
+  tex: R`V^L=E+D=V^U\qquad \alpha(V^L-D)\ \text{vs.}\ \alpha(V^U-D)`,
+  in: [['x', 'UAII esperada', 120], ['ru', 'rU', 10, '%'], ['rd', 'rD (empresa e inversionista)', 5, '%'], ['D', 'Deuda de L', 300], ['so', 'Sobreprecio de L frente a U', 5, '%'], ['a', 'Fracción α negociada', 10, '%']],
+  run(v, f) { const VU = v.x / v.ru, VL = VU * (1 + v.so), EL = VL - v.D, hoy = v.a * EL - v.a * VU + v.a * v.D;
+    return { res: [['Ganancia hoy', f.n(hoy), 1], ['V^U', f.n(VU)], ['V^L de mercado', f.n(VL)], ['E^L de mercado', f.n(EL)]],
+      table: { head: ['Operación', 'Hoy', 'Cada año'], rows: [[`Vender en corto ${f.p(v.a, 0)} de E^L`, f.n(v.a * EL), `−${f.n(v.a)}(X − ${f.n(v.rd * v.D)})`], [`Comprar ${f.p(v.a, 0)} de U`, f.n(-v.a * VU), `+${f.n(v.a)}·X`], [`Pedir prestado ${f.p(v.a, 0)}·D`, f.n(v.a * v.D), f.n(-v.a * v.rd * v.D)], ['Total', f.n(hoy), '0 en todo estado']] },
+      note: hoy > 0 ? 'L está cara: se vende L y se replica con U + deuda personal.' : hoy < 0 ? 'L está barata: compre L y venda la réplica.' : 'Sin arbitraje: V^L = V^U.' }; } },
+
+{ id: 'c5_upa', cls: 5, t: 'Recompra con deuda: UPA sube, precio no (sin impuestos)',
+  tex: R`P=\frac{E[UPA]}{r_E}`,
+  in: [['x', 'UAII esperada', 120], ['ru', 'rU', 10, '%'], ['N', 'Acciones', 100], ['rd', 'rD', 5, '%'], ['D', 'Deuda emitida para recomprar', 400], ['lo', 'UAII baja', 60], ['hi', 'UAII alta', 180]],
+  run(v, f) { const VU = v.x / v.ru, P = VU / v.N, n2 = v.N - v.D / P, E = VU - v.D, re = v.ru + v.D / E * (v.ru - v.rd), eps = x => (x - v.rd * v.D) / n2;
+    return { res: [['Precio (no cambia)', f.n(P), 1], ['UPA esperada sin deuda', f.n(v.x / v.N)], ['UPA esperada con deuda', f.n(eps(v.x))], ['rE con deuda', f.p(re)], ['Acciones después', f.n(n2, 1)]], table: { head: ['Estado', 'UPA sin deuda', 'UPA con deuda'], rows: [['Bajo', v.lo], ['Medio', v.x], ['Alto', v.hi]].map(([s, x]) => [s, f.n(x / v.N), f.n(eps(x))]) }, note: 'La UPA esperada sube pero también su riesgo; rE sube lo justo para dejar el precio igual.' }; } },
+
+{ id: 'c5_tax', cls: 5, t: 'Escudo fiscal de la deuda permanente y recapitalización',
+  tex: R`V^L=V^U+\tau_cD\qquad P_{anuncio}=\frac{V^U+\tau_cD}{N}`,
+  in: [['x', 'UAII perpetua', 185], ['ru', 'rU', 12, '%'], ['tc', 'τc', 35, '%'], ['D', 'Deuda permanente', 400], ['N', 'Acciones (para recapitalización)', 100]],
+  run(v, f) { const VU = v.x * (1 - v.tc) / v.ru, VL = VU + v.tc * v.D, pre = v.x / v.ru, P = VL / v.N, rec = v.D / P;
+    return { res: [['V^L', f.n(VL), 1], ['V^U', f.n(VU)], ['Escudo τc·D', f.n(v.tc * v.D)], ['Precio tras el anuncio', f.n(P)], ['Acciones recompradas', f.n(rec, 2)]],
+      table: { head: ['Parte', 'Valor', '%'], rows: [['Acreedores', f.n(v.D), f.p(v.D / pre, 0)], ['Accionistas', f.n(VL - v.D), f.p((VL - v.D) / pre, 0)], ['Estado (VP impuestos)', f.n(pre - VL), f.p((pre - VL) / pre, 0)], ['Total antes de impuestos', f.n(pre), '100 %']] },
+      note: 'El precio sube al anunciarse (incorpora el escudo); la recompra se hace a ese precio y no lo cambia.' }; } },
+
+{ id: 'c5_taustar', cls: 5, t: 'Ventaja fiscal efectiva con impuestos personales (τ*)',
+  tex: R`\tau^*=1-\frac{(1-\tau_c)(1-\tau_e)}{1-\tau_i}\qquad V^L=V^U+\tau^*D`,
+  in: [['tc', 'τc corporativo', 35, '%'], ['ti', 'τi sobre intereses', 30, '%'], ['te', 'τe sobre dividendos/ganancias', 15, '%'], ['D', 'Deuda permanente', 400]],
+  run(v, f) { const ts = 1 - (1 - v.tc) * (1 - v.te) / (1 - v.ti);
+    return { res: [['τ*', f.p(ts), 1], ['Valor del escudo τ*·D', f.n(ts * v.D)], ['Vía deuda (de 100 de UAII)', f.n(100 * (1 - v.ti))], ['Vía patrimonio', f.n(100 * (1 - v.tc) * (1 - v.te))]], steps: [`τ* = 1 − (1−${f.p(v.tc, 0)})(1−${f.p(v.te, 0)})/(1−${f.p(v.ti, 0)}) = ${f.p(ts)}`], note: 'Si τi = τe ⇒ τ* = τc. Si τi > τe ⇒ τ* < τc. Sin utilidad gravable (τc = 0) puede ser negativa.' }; } },
+
+{ id: 'c5_quiebra', cls: 5, t: 'Deuda riesgosa con y sin costos de quiebra',
+  tex: R`V=\frac{p_bX_b+p_mX_m}{1+r_f}`,
+  in: [['ab', 'Activos en estado bueno', 150], ['am', 'Activos en estado malo', 80], ['pm', 'Probabilidad del estado malo', 50, '%'], ['F', 'Pago prometido a acreedores', 100], ['c', 'Costos de quiebra (% de los activos)', 20, '%'], ['rf', 'Tasa libre de riesgo', 5, '%']],
+  run(v, f) { const pv = (b, m) => ((1 - v.pm) * b + v.pm * m) / (1 + v.rf), q = x => x < v.F, am2 = q(v.am) ? v.am * (1 - v.c) : v.am, ab2 = q(v.ab) ? v.ab * (1 - v.c) : v.ab;
+    const D1 = pv(Math.min(v.F, v.ab), Math.min(v.F, v.am)), E1 = pv(Math.max(0, v.ab - v.F), Math.max(0, v.am - v.F)), D2 = pv(Math.min(v.F, ab2), Math.min(v.F, am2)), E2 = pv(Math.max(0, ab2 - v.F), Math.max(0, am2 - v.F)), U = pv(v.ab, v.am);
+    return { res: [['Costo de quiebra (VP)', f.n(U - D2 - E2), 1], ['Valor de la empresa con costos', f.n(D2 + E2)]], table: { head: ['', 'Sin deuda', 'Deuda sin costos', 'Deuda con costos'], rows: [['Deuda', '0', f.n(D1, 1), f.n(D2, 1)], ['Patrimonio', f.n(U, 1), f.n(E1, 1), f.n(E2, 1)], ['Total', f.n(U, 1), f.n(D1 + E1, 1), f.n(D2 + E2, 1)]] }, note: 'Los acreedores anticipan el costo y pagan menos por la deuda: lo asumen los accionistas al emitirla.' }; } },
+
+{ id: 'c5_agencia', cls: 5, t: 'Costos de agencia: sustitución de activos y subinversión',
+  tex: R`E=\max(A-D,0)`,
+  in: [['A', 'Activos con la estrategia actual', 80], ['D', 'Deuda que vence', 100], ['ok', 'Activos si la estrategia riesgosa tiene éxito', 140], ['ko', 'Activos si fracasa', 20], ['p', 'Probabilidad de éxito', 40, '%'], ['ap', 'Aporte de los accionistas al proyecto seguro', 20], ['y', 'Rendimiento seguro del proyecto', 30, '%']],
+  run(v, f) { const ev = v.p * v.ok + (1 - v.p) * v.ko, cr = v.p * Math.min(v.D, v.ok) + (1 - v.p) * Math.min(v.D, v.ko), sh = v.p * Math.max(0, v.ok - v.D) + (1 - v.p) * Math.max(0, v.ko - v.D);
+    const npvp = v.ap * v.y, A2 = v.A + v.ap * (1 + v.y), gc = Math.min(v.D, A2) - Math.min(v.D, v.A), gs = Math.max(0, A2 - v.D) - Math.max(0, v.A - v.D) - v.ap;
+    return { res: [['Cambio de valor esperado (riesgosa)', f.n(ev - v.A), 1], ['Ganancia de accionistas (riesgosa)', f.n(sh - Math.max(0, v.A - v.D))], ['Ganancia de acreedores (riesgosa)', f.n(cr - Math.min(v.D, v.A))], ['VPN del proyecto seguro', f.n(npvp)], ['Ganancia neta de accionistas (seguro)', f.n(gs)], ['Ganancia de acreedores (seguro)', f.n(gc)]],
+      note: 'Sustitución de activos: los accionistas ganan con una estrategia de VPN negativo. Subinversión: no aportan a un proyecto de VPN positivo porque el beneficio va a los acreedores.' }; } },
+
+{ id: 'c5_opt', cls: 5, t: 'Apalancamiento óptimo (teoría del intercambio, forma reducida)',
+  tex: R`\frac{V^L}{V^U}=1+\tau^*x+b(2x-x^2)-(cs+a)x^3,\ x=\frac D{V^U}`,
+  in: [['ts', 'τ* ventaja fiscal efectiva', 35, '%'], ['c', 'c: costo de dificultades (% de VU)', 50, '%'], ['s', 's: riesgo del negocio (1–10)', 8], ['a', 'a: costos de agencia (% de VU)', 0, '%'], ['b', 'b: beneficios de agencia (% de VU)', 0, '%'], ['VU', 'V^U', 1000]],
+  run(v, f) { const k = v.c * v.s / 10 + v.a, F = x => 1 + v.ts * x + v.b * (2 * x - x * x) - k * x ** 3; let best = 0, bx = 0; for (let i = 0; i <= 10000; i++) { const x = i / 10000 * 1.5; if (F(x) > best) { best = F(x); bx = x; } }
+    const pts = []; for (let i = 0; i <= 40; i++) { const x = i / 40; pts.push([x, v.VU * F(x)]); }
+    return { res: [['D*/V^U', f.p(bx, 0), 1], ['D*/V^L', f.p(bx / best, 0)], ['V^L máximo', f.n(v.VU * best, 0)], ['Ganancia sobre V^U', f.n(v.VU * (best - 1), 0)]], steps: [`CPO: τ* + 2b(1−x) = 3(cs/10 + a)x²`],
+      chart: { x: 'D/V^U', y: 'Valor', xf: 'p', series: [{ n: 'V^L', p: pts }, { n: 'Solo escudo', p: pts.map(([x]) => [x, v.VU * (1 + v.ts * x)]) }], vline: bx }, note: 'Función ilustrativa de la lectura (no está en el libro).' }; } },
+
+{ id: 'c5_info', cls: 5, t: 'Información asimétrica: selección adversa y orden jerárquico',
+  tex: R`\text{Participación cedida}=\frac{I}{V_{mercado\ post}}`,
+  in: [['hi', 'Valor activos tipo alto', 250], ['lo', 'Valor activos tipo bajo', 100], ['vpn', 'VPN del proyecto', 20], ['I', 'Inversión que requiere el proyecto', 100], ['req', 'Orden jerárquico: inversión requerida', 300], ['int', 'Fondos internos', 160], ['cap', 'Capacidad de deuda disponible', 100]],
+  run(v, f) { const Hh = v.hi + v.I + v.vpn, Hl = v.lo + v.I + v.vpn, sh = v.I / ((Hh + Hl) / 2), oldH = Hh * (1 - sh), shl = v.I / Hl, oldL = Hl * (1 - shl), pre = v.hi > oldH ? (v.hi + oldL) / 2 : (oldH + oldL) / 2, react = (v.hi > oldH ? oldL : (oldH + oldL) / 2) / pre - 1;
+    const i1 = Math.min(v.int, v.req), d1 = Math.min(v.cap, v.req - i1), e1 = v.req - i1 - d1;
+    return { res: [['¿Emite el tipo alto?', oldH >= v.hi ? 'Sí' : 'No (dilución > VPN)', 1], ['Participación cedida a precio promedio', f.p(sh, 1)], ['Alto: si emite vs. no emite', `${f.n(oldH, 1)} vs. ${f.n(v.hi, 1)}`], ['Reacción del precio al anuncio', f.p(react, 1)], ['Fuentes: internos / deuda / acciones', `${f.n(i1)} / ${f.n(d1)} / ${f.n(e1)}`]], note: 'El precio cae con el anuncio de emisión de acciones. Orden: fondos internos, deuda y al final acciones.' }; } },
+
+/* ================= CLASE 6 ================= */
+{ id: 'c6_mini0', cls: 6, t: 'Mini caso 1: estructura de capital y valor, g = 0 (deuda fija, puntos 1 a 9)',
+  tex: R`V_U=\frac{EBIT(1-T)}{K_u}\quad V_L=V_U+TD\quad \beta_L=\beta_u\Big[1+(1-T)\tfrac DE\Big]\quad GAF=\frac{EBIT}{EBIT-Int}`,
+  in: [['T', 'Tasa impositiva T', 30, '%'], ['D', 'Deuda D (perpetua)', 380000], ['kd', 'Tasa de interés Kd', 6, '%'], ['bu', 'Beta desapalancado βu', 0.8], ['N', 'Acciones en circulación', 20000], ['rf', 'Tasa libre de riesgo Rf', 6, '%'], ['prm', 'Prima de riesgo del mercado', 5.5, '%'], ['ebit', 'EBIT perpetuo', 104000], ['ch', 'Cambio del EBIT (puntos 1 y 2)', -20, '%'], ['ps', 'Precios de recompra (puntos 7 a 9)', '40,7 45 50', 'list']],
+  run(v, f) { const ku = v.rf + v.bu * v.prm, bd = (v.kd - v.rf) / v.prm, I = v.kd * v.D, gaf = v.ebit / (v.ebit - I);
+    const V0 = v.ebit / ku, de0 = v.D / (V0 - v.D), bl0 = v.bu + de0 * (v.bu - bd), ke0 = v.rf + bl0 * v.prm, w0 = (V0 - v.D) / V0 * ke0 + v.D / V0 * v.kd;
+    const fcl = v.ebit * (1 - v.T), Vu = fcl / ku, VL = Vu + v.T * v.D, dv = v.D / VL, de = v.D / (VL - v.D), bl = v.bu + (1 - v.T) * de * (v.bu - bd), ke = v.rf + bl * v.prm, w = (1 - dv) * ke + dv * v.kd * (1 - v.T);
+    const ni = (v.ebit - I) * (1 - v.T), E = ni / ke, ni0 = v.ebit - I, E0 = ni0 / ke0, Pb = Vu / v.N, Ea = VL - v.D;
+    const rp = v.ps.map(p => { const s = v.D / p, rem = v.N - s, pa = Ea / rem; return [f.n(p), f.n(s, 2), f.n(rem, 2), f.n(pa), f.n(s * (p - Pb), 0), f.n(rem * (pa - Pb), 0)]; });
+    return { res: [['V_L con impuestos (punto 4)', f.n(VL, 0), 1], ['Ku', f.p(ku)], ['GAF y cambio de la UN con deuda', `${f.n(gaf, 4)} → ${f.p(v.ch * gaf)}`], ['V sin impuestos (con y sin deuda)', f.n(V0, 0)], ['V_U con impuestos', f.n(Vu, 0)], ['%D con impuestos', f.p(dv, 3)], ['β_L / Ke con impuestos', `${f.n(bl, 4)} / ${f.p(ke)}`], ['WACC con impuestos', f.p(w)], ['V_tax = T·D', f.n(v.T * v.D, 0)], ['Precio antes de la recompra', f.n(Pb)]],
+      steps: [`Ku = ${f.p(v.rf)} + ${f.n(v.bu)}×${f.p(v.prm)} = ${f.p(ku)}`, `P1 sin deuda: cambio UN = ${f.p(v.ch)} (multiplicador 1). P2 con deuda: GAF = ${f.n(v.ebit, 0)}/(${f.n(v.ebit, 0)} − ${f.n(I, 0)}) = ${f.n(gaf, 4)} → ${f.p(v.ch * gaf)}; los impuestos no cambian el % (se cancelan)`, `P3 sin impuestos: V = ${f.n(v.ebit, 0)}/${f.p(ku)} = ${f.n(V0, 0)}; %D = ${f.p(v.D / V0, 3)}; D/E = ${f.n(de0, 4)}; βL = ${f.n(bl0, 4)}; Ke = ${f.p(ke0)}; WACC = ${f.p(w0)} = Ku`, `P4: FCL = ${f.n(v.ebit, 0)}×(1−${f.p(v.T, 0)}) = ${f.n(fcl, 0)}; Vu = ${f.n(Vu, 0)}; VL = ${f.n(Vu, 0)} + ${f.n(v.T)}×${f.n(v.D, 0)} = ${f.n(VL, 0)}; %D = ${f.p(dv, 3)}; D/E = ${f.n(de, 4)}`, `P4: βL = ${f.n(v.bu)}×[1 + ${f.n(1 - v.T)}×${f.n(de, 4)}] = ${f.n(bl, 4)}; Ke = ${f.p(ke)}; WACC = ${f.n(1 - dv, 5)}×${f.p(ke)} + ${f.n(dv, 5)}×${f.p(v.kd)}×${f.n(1 - v.T)} = ${f.p(w)}; FCL/WACC = ${f.n(fcl / w, 0)}`, `P5: intereses = ${f.n(I, 0)}; UN = (${f.n(v.ebit, 0)} − ${f.n(I, 0)})×${f.n(1 - v.T)} = ${f.n(ni, 0)}; E = ${f.n(ni, 0)}/${f.p(ke)} = ${f.n(E, 0)}; D = ${f.n(I, 0)}/${f.p(v.kd)} = ${f.n(I / v.kd, 0)}; E + D = ${f.n(E + I / v.kd, 0)}. Sin impuestos: E = ${f.n(ni0, 0)}/${f.p(ke0)} = ${f.n(E0, 0)}`, `P6: ahorro anual = ${f.n(v.T)}×${f.p(v.kd)}×${f.n(v.D, 0)} = ${f.n(v.T * I, 0)}; V_tax = ${f.n(v.T * I, 0)}/${f.p(v.kd)} = ${f.n(v.T * v.D, 0)}`, `P7–9: P antes = ${f.n(Vu, 0)}/${f.n(v.N, 0)} = ${f.n(Pb)}; E después = ${f.n(VL, 0)} − ${f.n(v.D, 0)} = ${f.n(Ea, 0)}; precio justo de recompra = VL/N = ${f.n(VL / v.N)}`],
+      table: { head: ['Concepto', 'Sin impuestos, sin deuda', 'Sin impuestos, con deuda', 'Con impuestos, sin deuda', 'Con impuestos, con deuda'], rows: [['FCL', f.n(v.ebit, 0), f.n(v.ebit, 0), f.n(fcl, 0), f.n(fcl, 0)], ['%D', '0', f.p(v.D / V0, 3), '0', f.p(dv, 3)], ['Beta', f.n(v.bu, 4), f.n(bl0, 4), f.n(v.bu, 4), f.n(bl, 4)], ['Ke', f.p(ku), f.p(ke0), f.p(ku), f.p(ke)], ['WACC', f.p(ku), f.p(w0), f.p(ku), f.p(w)], ['Valor', f.n(V0, 0), f.n(V0, 0), f.n(Vu, 0), f.n(VL, 0)]] },
+      table2: { head: ['Precio de recompra', 'Acciones recompradas', 'Quedan', 'Precio después', 'Ganancia de quienes venden', 'Ganancia de quienes se quedan'], rows: rp },
+      note: 'Supuestos del caso: deuda perpetua y constante; si Kd = Rf, βd = 0; el ahorro se descuenta a Kd. La ganancia total de la recapitalización es T·D; el precio de recompra solo decide cómo se reparte.' }; } },
+
+{ id: 'c6_mini1', cls: 6, t: 'Mini caso 2: crecimiento y estructura objetivo, g > 0 (puntos 1 a 9)',
+  tex: R`FCL_1=EBIT(1-T)-I_{neta}\quad \beta_e=\beta_u+\tfrac DE(\beta_u-\beta_d)\quad V_{tax}=\frac{TK_dD_0}{K_u-g}`,
+  in: [['T', 'Tasa impositiva T', 30, '%'], ['ebit', 'EBIT del año 1', 104000], ['inv', 'Inversión neta del año 1', 18800], ['g', 'Crecimiento perpetuo g', 5, '%'], ['bu', 'Beta desapalancado βu', 0.8], ['bd', 'Beta de la deuda βd', 0.2], ['L', 'Estructura objetivo D/V', 40, '%'], ['rf', 'Tasa libre de riesgo Rf', 6, '%'], ['prm', 'Prima de riesgo del mercado', 5.5, '%'], ['N', 'Acciones en circulación', 20000], ['aj', 'Ajuste de la deuda al objetivo', 'cont', 'sel', [['cont', 'Continuo (Harris-Pringle, supuesto del caso)'], ['anual', 'Una vez al año (Miles-Ezzell)']]]],
+  run(v, f) { const ku = v.rf + v.bu * v.prm, kd = v.rf + v.bd * v.prm, fcl = v.ebit * (1 - v.T) - v.inv, Vu = fcl / (ku - v.g), de = v.L / (1 - v.L), me = v.aj === 'anual', phi = me ? 1 - v.T * kd / (1 + kd) : 1;
+    const be = v.bu + de * (v.bu - v.bd) * phi, ke = v.rf + be * v.prm, w = (1 - v.L) * ke + v.L * kd * (1 - v.T), VL = fcl / (w - v.g), D0 = v.L * VL, E0 = VL - D0;
+    const int = kd * D0, nd = v.g * D0, fa = int - nd, fe = fcl - int * (1 - v.T) + nd, vt = VL - Vu;
+    const blA = v.bu * (1 + (1 - v.T) * de), keA = v.rf + blA * v.prm, wA = (1 - v.L) * keA + v.L * kd * (1 - v.T), VA = fcl / (wA - v.g), Pb = Vu / v.N, Pa = VL / v.N;
+    const sens = [0, v.g / 2, v.g].map(g => [f.p(g, 1), f.n(fcl / (ku - g), 0), f.n(fcl / (w - g), 0), f.p((fcl / (w - g)) / (fcl / (ku - g)) - 1, 1)]);
+    return { res: [['V_L (punto 4)', f.n(VL, 0), 1], ['Ku / Kd', `${f.p(ku)} / ${f.p(kd)}`], ['FCL₁', f.n(fcl, 0)], ['V_U', f.n(Vu, 0)], ['β_e / Ke', `${f.n(be, 4)} / ${f.p(ke)}`], ['WACC', f.p(w, 3)], ['D₀ / E₀', `${f.n(D0, 0)} / ${f.n(E0, 0)}`], ['V_tax', f.n(vt, 0)], ['V_tax si fuera T·D₀', f.n(v.T * D0, 0)], ['Analista con fórmula de deuda fija', f.n(VA, 0)], ['Precio antes / después del anuncio', `${f.n(Pb)} / ${f.n(Pa)}`], ['Acciones recompradas', f.n(D0 / Pa, 0)]],
+      steps: [`P1: Ku = ${f.p(v.rf)} + ${f.n(v.bu)}×${f.p(v.prm)} = ${f.p(ku)}; Kd = ${f.p(v.rf)} + ${f.n(v.bd)}×${f.p(v.prm)} = ${f.p(kd)}`, `P2: FCL₁ = ${f.n(v.ebit, 0)}×${f.n(1 - v.T)} − ${f.n(v.inv, 0)} = ${f.n(fcl, 0)}; Vu = ${f.n(fcl, 0)}/(${f.p(ku)} − ${f.p(v.g)}) = ${f.n(Vu, 0)}`, `P3: D/E = ${f.n(de, 4)}; βe = ${f.n(v.bu)} + ${f.n(de, 4)}×(${f.n(v.bu)} − ${f.n(v.bd)})${me ? `×${f.n(phi, 5)}` : ''} = ${f.n(be, 4)}; Ke = ${f.p(ke)} (sin (1 − T): el escudo tiene el riesgo del negocio)`, `P4: WACC = ${f.n(1 - v.L)}×${f.p(ke)} + ${f.n(v.L)}×${f.p(kd)}×${f.n(1 - v.T)} = ${f.p(w, 3)}${me ? '' : ` = Ku − T·Kd·D/V = ${f.p(ku - v.T * kd * v.L, 3)}`}; VL = ${f.n(fcl, 0)}/(${f.p(w, 3)} − ${f.p(v.g)}) = ${f.n(VL, 0)}`, `P5: intereses₁ = ${f.n(int, 0)}; deuda nueva₁ = g·D₀ = ${f.n(nd, 0)}; flujo acreedores = ${f.n(fa, 0)} → D = ${f.n(fa / (kd - v.g), 0)}; flujo accionistas = ${f.n(fcl, 0)} − ${f.n(int * (1 - v.T), 0)} + ${f.n(nd, 0)} = ${f.n(fe, 0)} → E = ${f.n(fe / (ke - v.g), 0)}`, `P6: ahorro₁ = ${f.n(v.T)}×${f.p(kd)}×${f.n(D0, 0)} = ${f.n(v.T * int, 0)}; ${me ? 'ME: primer año a Kd, luego Ku → ' : ''}V_tax = ${f.n(vt, 0)}; VL = Vu + V_tax = ${f.n(Vu + vt, 0)}`, `P7 (error): βL = ${f.n(v.bu)}×[1 + ${f.n(1 - v.T)}×${f.n(de, 4)}] = ${f.n(blA, 4)}; Ke = ${f.p(keA, 3)}; WACC = ${f.p(wA, 3)}; V = ${f.n(VA, 0)} (sobrevalora ${f.n(VA - VL, 0)}, ${f.p(VA / VL - 1, 1)})`, `P8: P antes = ${f.n(Pb)}; P después = ${f.n(VL, 0)}/${f.n(v.N, 0)} = ${f.n(Pa)}; recompra = ${f.n(D0, 0)}/${f.n(Pa)} = ${f.n(D0 / Pa, 0)} acciones (${f.p(D0 / Pa / v.N, 0)} = D/V)`],
+      table: { head: ['g', 'V_U', 'V_L', 'V_tax / V_U'], rows: sens },
+      note: 'Punto 9: con el FCL₁ fijo, el WACC no cambia con g, pero el escudo pesa más a medida que g se acerca al WACC. La fórmula de deuda fija sobrevalora porque trata el escudo como seguro.' }; } },
+
+{ id: 'c6_lab', cls: 6, t: 'Laboratorio comparativo: sin impuestos, MM con impuestos, Harris-Pringle y Miles-Ezzell',
+  tex: R`WACC_{MM}=r_U(1-TL)\quad WACC_{HP}=r_U-Tr_DL\quad WACC_{ME}=r_U-Tr_DL\frac{1+r_U}{1+r_D}`,
+  in: [['F', 'FCFF del próximo período', 100], ['ru', 'rU', 12, '%'], ['rd', 'rD', 6, '%'], ['T', 'Impuesto T', 35, '%'], ['L', 'D/V (L)', 40, '%'], ['g', 'Crecimiento g', 0, '%']],
+  presets: [['Ejemplo comparativo (g = 0)', { F: 100, ru: 12, rd: 6, T: 35, L: 40, g: 0 }], ['Estructura objetivo con g = 3 %', { F: 100, ru: 12, rd: 6, T: 35, L: 40, g: 3 }]],
+  run(v, f) { const L = v.L, de = L / (1 - L), mods = [
+      ['Sin impuestos', v.ru, 1, () => v.F / (v.ru - v.g)],
+      ['MM con impuestos (deuda permanente)', v.ru * (1 - v.T * L), 1 - v.T, () => (v.F / (v.ru - v.g)) / (1 - v.T * L)],
+      ['Harris y Pringle', v.ru - v.T * v.rd * L, 1, null],
+      ['Miles y Ezzell', v.ru - v.T * v.rd * L * (1 + v.ru) / (1 + v.rd), 1 - v.T * v.rd / (1 + v.rd), null]];
+    const VU = v.F / (v.ru - v.g);
+    const rows = mods.map(([n, w, phi, vl]) => { const VL = vl ? vl() : v.F / (w - v.g), D = L * VL, E = VL - D, re = v.ru + (v.ru - v.rd) * de * phi; return [n, f.p(w), f.n(VL), f.n(D), f.n(E), f.n(n === 'Sin impuestos' ? 0 : VL - VU), f.p(re), f.n(phi, 4)]; });
+    const ch = (k) => { const o = []; for (let i = 0; i <= 16; i++) { const l = i * 0.05; o.push([l, k(l)]); } return o; };
+    return { res: [['WACC HP', f.p(v.ru - v.T * v.rd * L), 1], ['WACC ME', f.p(v.ru - v.T * v.rd * L * (1 + v.ru) / (1 + v.rd))], ['WACC MM', f.p(v.ru * (1 - v.T * L))], ['V^U', f.n(VU)]],
+      table: { head: ['Modelo', 'WACC', 'V^L', 'D', 'E', 'V_tax', 'rE', 'φ'], rows },
+      steps: [`HP: ${f.p(v.ru)} − ${f.n(v.T)}×${f.p(v.rd)}×${f.n(L)} = ${f.p(v.ru - v.T * v.rd * L)}`, `ME: factor (1+rU)/(1+rD) = ${f.n((1 + v.ru) / (1 + v.rd), 5)}`, `rE = rU + (rU − rD)(D/E)φ con φ: sin imp. y HP = 1; MM = 1 − T; ME = 1 − T·rD/(1+rD)`, v.g > 0 ? 'Con g > 0 el WACC de MM es el inicial y su valor se calcula por APV (V^U + TD).' : ''],
+      chart: { x: 'D/V', y: 'WACC', xf: 'p', yf: 'p', series: [{ n: 'Sin imp.', p: ch(() => v.ru) }, { n: 'MM', p: ch(l => v.ru * (1 - v.T * l)) }, { n: 'HP', p: ch(l => v.ru - v.T * v.rd * l) }, { n: 'ME', p: ch(l => v.ru - v.T * v.rd * l * (1 + v.ru) / (1 + v.rd)) }], vline: L },
+      note: 'Orden del WACC: MM < ME < HP < sin impuestos. El escudo vale más cuanto menos riesgoso (MM: deuda fija, a rD; HP: a rU; ME: primer año a rD, luego rU).' }; } },
+
+{ id: 'c6_beta', cls: 6, t: 'Desapalancar y reapalancar la beta según la política (Hamada/MM, HP, ME)',
+  tex: R`\beta_U=\frac{\beta_E+\beta_D\frac DE\varphi}{1+\frac DE\varphi}\qquad \beta_E=\beta_U+(\beta_U-\beta_D)\frac DE\varphi`,
+  in: [['be', 'βE de la comparable', 1.5], ['de0', 'D/E de la comparable', 0.5], ['de1', 'D/E objetivo', 0.8], ['bd', 'βD', 0], ['T', 'Impuesto T', 35, '%'], ['rd', 'rD', 6, '%'], ['rf', 'rf (opcional para rE)', 4, '%'], ['mrp', 'Prima del mercado', 6, '%']],
+  run(v, f) { const ph = [['Hamada / MM (deuda fija)', 1 - v.T], ['Harris y Pringle', 1], ['Miles y Ezzell', 1 - v.T * v.rd / (1 + v.rd)]];
+    const rows = ph.map(([n, p]) => { const bu = (v.be + v.bd * v.de0 * p) / (1 + v.de0 * p), be = bu + (bu - v.bd) * v.de1 * p; return [n, f.n(p, 4), f.n(bu, 4), f.n(be, 4), f.p(v.rf + be * v.mrp)]; });
+    return { res: [['βE objetivo (HP)', rows[1][3], 1], ['βE objetivo (MM)', rows[0][3]], ['βE objetivo (ME)', rows[2][3]]], table: { head: ['Modelo', 'φ', 'βU', 'βE objetivo', 'rE objetivo'], rows }, note: 'Use el mismo supuesto de riesgo fiscal (φ) para desapalancar y para reapalancar.' }; } },
+
+{ id: 'c6_mm', cls: 6, t: 'MM con deuda permanente: V^L, E, rE y WACC',
+  tex: R`V^L=V^U+TD\quad r_E=r_U+(r_U-r_D)(1-T)\frac DE\quad WACC=\frac{EBIT(1-T)}{V^L}`,
+  in: [['x', 'EBIT', 500], ['T', 'T', 35, '%'], ['ru', 'rU', 15, '%'], ['rd', 'rD', 8, '%'], ['D', 'Deuda', 1000]],
+  presets: [['Práctica B (EBIT 500)', { x: 500, T: 35, ru: 15, rd: 8, D: 1000 }], ['Ejemplo M&M (EBIT 120)', { x: 120, T: 35, ru: 12, rd: 6, D: 300 }]],
+  run(v, f) { const row = (T) => { const VU = v.x * (1 - T) / v.ru, VL = VU + T * v.D, E = VL - v.D, re = v.ru + (v.ru - v.rd) * (1 - T) * v.D / E, w = v.x * (1 - T) / VL; return { VU, VL, E, re, w, btd: v.D * v.rd * T }; }; const a = row(0), b = row(v.T);
+    return { res: [['V^L', f.n(b.VL), 1], ['E', f.n(b.E)], ['rE', f.p(b.re)], ['WACC', f.p(b.w, 4)], ['∂V^L/∂D', f.n(v.T, 2)]], table: { head: ['Concepto', 'Sin impuestos', 'Con impuestos'], rows: [['V^U', f.n(a.VU), f.n(b.VU)], ['BTD periódico T·rD·D', '0', f.n(b.btd)], ['V_tax = TD', '0', f.n(v.T * v.D)], ['V^L', f.n(a.VL), f.n(b.VL)], ['E', f.n(a.E), f.n(b.E)], ['rE', f.p(a.re), f.p(b.re)], ['WACC', f.p(a.w, 4), f.p(b.w, 4)]] }, steps: [`WACC = rU(1 − T·D/V) = ${f.p(v.ru)}×(1 − ${f.n(v.T)}×${f.n(v.D / b.VL, 4)}) = ${f.p(v.ru * (1 - v.T * v.D / b.VL), 4)}`] }; } },
+
+{ id: 'c6_arb', cls: 6, t: 'Arbitraje y apalancamiento personal (práctica A)',
+  tex: R`\text{Costo}_A=\alpha(V_L-D)\qquad \text{Costo}_B=\alpha(V_U-D)`,
+  in: [['VU', 'V_U', 1000], ['VL', 'V_L', 1100], ['D', 'D', 400], ['a', 'α', 10, '%'], ['x', 'X (EBIT)', 120], ['rd', 'rD', 5, '%']],
+  run(v, f) { const ca = v.a * (v.VL - v.D), cb = v.a * (v.VU - v.D), fl = v.a * (v.x - v.rd * v.D);
+    return { res: [['Beneficio inicial', f.n(ca - cb), 1], ['Costo directo (comprar E_L)', f.n(ca)], ['Costo de la réplica', f.n(cb)], ['Flujo de ambas posiciones', f.n(fl)]], note: 'Vender la posición cara y comprar la barata: ganancia hoy con flujos futuros netos nulos.' }; } },
+
+{ id: 'c6_prop3', cls: 6, t: 'MM Proposición III: tasa de corte de la inversión',
+  tex: R`VPN=I_0\left(\frac{\rho}{r_U}-1\right),\ \text{aceptar si }\rho>r_U`,
+  in: [['I', 'Inversión I0', 1000], ['x', 'E[X_P] flujo anual perpetuo del proyecto', 130], ['ru', 'rU', 12, '%']],
+  run(v, f) { const rho = v.x / v.I, V = v.I * (rho / v.ru - 1); return { res: [['VPN', f.n(V), 1], ['ρ', f.p(rho)], ['Decisión', rho > v.ru ? 'Aceptar' : 'Rechazar']], note: 'La tasa de corte es rU, sin importar cómo se financie el proyecto (sin impuestos).' }; } },
+
+{ id: 'c6_trade', cls: 6, t: 'Trade-off: deuda óptima con costo cuadrático',
+  tex: R`V_L(D)=V_U+TD-\frac k2\frac{D^2}{V_U}\qquad D^*=\frac{TV_U}{k}`,
+  in: [['T', 'Impuesto T', 35, '%'], ['k', 'Intensidad de costos k', 0.7], ['VU', 'V_U', 1000], ['D', 'Deuda D a evaluar', 300]],
+  run(v, f) { const Ds = v.T * v.VU / v.k, VL = D => v.VU + v.T * D - v.k / 2 * D * D / v.VU, pts = []; for (let i = 0; i <= 40; i++) { const D = v.VU * i / 40; pts.push([D, VL(D)]); }
+    return { res: [['D*', f.n(Ds), 1], ['V_L(D*)', f.n(VL(Ds))], ['V_L(D)', f.n(VL(v.D))], ['Beneficio marginal T', f.n(v.T, 3)], ["Costo marginal C'(D)", f.n(v.k * v.D / v.VU, 3)]], chart: { x: 'Deuda', y: 'V_L', series: [{ n: 'V_L(D)', p: pts }], vline: Ds }, note: "Óptimo: T = C'(D). Requiere C''(D) > 0." }; } },
+
+/* ================= CLASE 7 ================= */
+{ id: 'c7_genron', cls: 7, t: 'Dividendo, recompra o emisión en mercados perfectos (Genron)',
+  tex: R`P_{cum}=Div_0+VP(Div\ futuros)\qquad P_{ex}=P_{cum}-Div_0`,
+  in: [['dv', 'Dividendo de hoy por acción', 2], ['cash', 'Efectivo excedente', 20], ['fcf', 'FCL anual', 48], ['r', 'Costo de capital', 12, '%'], ['N', 'Acciones', 10]],
+  run(v, f) { const Pc = (v.cash + v.fcf / v.r) / v.N, Pex = Pc - v.dv, gap = v.cash - v.dv * v.N, n2 = v.N - gap / Pex, fut = v.fcf / n2;
+    return { res: [['Precio con dividendo', f.n(Pc), 1], ['Precio ex dividendo', f.n(Pex)], ['Acciones después', f.n(n2, 3)], ['Dividendo futuro por acción', f.n(fut)], ['Valor por acción (div + VP futuros)', f.n(v.dv + fut / v.r)]], steps: [gap >= 0 ? `Recompra con el efectivo sobrante ${f.n(gap)} a ${f.n(Pex)} → ${f.n(gap / Pex, 3)} acciones` : `Emisión de ${f.n(-gap)} a ${f.n(Pex)} → ${f.n(-gap / Pex, 3)} acciones nuevas`, `Div futuro = ${f.n(v.fcf)} / ${f.n(n2, 3)} = ${f.n(fut)}; ${f.n(v.dv)} + ${f.n(fut)}/${f.p(v.r, 0)} = ${f.n(v.dv + fut / v.r)}`], note: 'Con MM la política de pagos no cambia el valor: el accionista recibe lo mismo hoy (dividendo + precio ex).' }; } },
+
+{ id: 'c7_casero', cls: 7, t: 'Dividendo hecho en casa',
+  tex: R`\text{Riqueza}=n\,Div+n\,P_{ex}`,
+  in: [['dv', 'Dividendo de hoy por acción', 2], ['cash', 'Efectivo de la empresa', 20], ['fcf', 'FCL anual', 48], ['r', 'Costo de capital', 12, '%'], ['N', 'Acciones de la empresa', 10], ['n', 'Acciones del inversionista', 2000], ['want', 'Efectivo que desea hoy', 9000]],
+  run(v, f) { const Pc = (v.cash + v.fcf / v.r) / v.N, Pex = Pc - v.dv, rec = v.n * v.dv, tr = (v.want - rec) / Pex, keep = v.n - tr;
+    return { res: [['Riqueza total', f.n(v.want + keep * Pex, 0), 1], [tr >= 0 ? 'Acciones que vende' : 'Acciones que compra', f.n(Math.abs(tr), 1)], ['Acciones que conserva', f.n(keep, 1)], ['Precio ex dividendo', f.n(Pex)]] }; } },
+
+{ id: 'c7_taxd', cls: 7, t: 'Tasa efectiva de impuesto sobre dividendos',
+  tex: R`\tau_d^*=\frac{\tau_d-\tau_g}{1-\tau_g}\qquad P_{cum}-P_{ex}=Div(1-\tau_d^*)`,
+  in: [['td', 'Impuesto sobre dividendos', 39, '%'], ['tg', 'Impuesto sobre ganancias de capital', 20, '%'], ['ex', 'Fracción del dividendo excluida (corporaciones)', 0, '%'], ['dv', 'Dividendo', 1]],
+  run(v, f) { const td = v.td * (1 - v.ex), ts = (td - v.tg) / (1 - v.tg); return { res: [['τd*', f.p(ts), 1], ['Caída del precio ex dividendo', f.n(v.dv * (1 - ts), 4)], ['τd efectivo usado', f.p(td)]], note: 'Ej.: corporación con 70 % excluido y 35 % ⇒ τd = 10,5 %. Clientelas: cada inversionista prefiere la política que minimiza su τd*.' }; } },
+
+{ id: 'c7_ret', cls: 7, t: 'Desventaja fiscal de retener efectivo',
+  tex: R`\tau^*_{retener}=1-\frac{(1-\tau_c)(1-\tau_g)}{1-\tau_i}`,
+  in: [['tc', 'τc corporativo', 35, '%'], ['ti', 'τi sobre intereses', 35, '%'], ['tg', 'τg ganancias de capital', 15, '%'], ['C', 'Efectivo retenido', 100]],
+  run(v, f) { const t = 1 - (1 - v.tc) * (1 - v.tg) / (1 - v.ti); return { res: [['τ* retener', f.p(t), 1], ['Valor de retener C', f.n(v.C * (1 - t))]], note: 'Retener caja invertida en títulos libres de riesgo cuesta τ* frente a pagarla hoy.' }; } },
+
+{ id: 'c7_rexton', cls: 7, t: 'Efectivo excedente: expansión o recompra (Rexton)',
+  tex: R`VPN=-C+\frac{\Delta FCL}{r}`,
+  in: [['N', 'Acciones', 100], ['fcf', 'FCL anual', 65], ['cash', 'Efectivo', 150], ['a', 'Aumento del FCL con la expansión', 12, '%'], ['r', 'Costo de capital', 10, '%']],
+  run(v, f) { const pe = v.fcf * (1 + v.a) / v.r / v.N, pr = (v.fcf / v.r + v.cash) / v.N, vpn = -v.cash + v.fcf * v.a / v.r;
+    return { res: [['VPN de la expansión', f.n(vpn), 1], ['Precio con expansión', f.n(pe)], ['Precio con recompra', f.n(pr)], ['Acciones recompradas', f.n(v.cash / pr, 2)]] }; } },
+
+{ id: 'c7_clark', cls: 7, t: 'Recompra con acciones subvaluadas o sobrevaluadas (Clark)',
+  tex: R`P_{post}=\frac{N\,V-\text{recompra}}{N-\text{recompra}/P}`,
+  in: [['N', 'Acciones', 200], ['P', 'Precio de mercado', 30], ['V', 'Valor verdadero por acción', 35], ['R', 'Monto de la recompra', 600]],
+  run(v, f) { const sh = v.R / v.P, other = v.N * v.V - v.R, p2 = other / (v.N - sh);
+    return { res: [['Precio tras la información', f.n(p2), 1], ['Acciones recompradas', f.n(sh, 2)], ['Ganancia por acción para quien no vende', f.n(p2 - v.V)]], note: 'Recomprar acciones subvaluadas transfiere valor de quienes venden a quienes se quedan: la recompra es una señal.' }; } },
+
+{ id: 'c7_split', cls: 7, t: 'Dividendo en acciones y división',
+  tex: R`P'=\frac{P}{1+s}`,
+  in: [['N', 'Acciones', 10], ['P', 'Precio', 42], ['s', 'Dividendo en acciones (%)', 50, '%'], ['h', 'Acciones del inversionista', 100]],
+  run(v, f) { const n2 = v.N * (1 + v.s), p2 = v.P / (1 + v.s); return { res: [['Nuevo precio', f.n(p2), 1], ['Acciones', f.n(n2, 2)], ['Cartera del inversionista', f.n(v.h * (1 + v.s) * p2)]], note: 'No cambia el valor ni causa impuestos; solo reparte el mismo valor en más acciones.' }; } }
+];
+/*CALCS-END*/
+
+{
+const COLS = ['var(--red)', 'var(--sl)', '#8a6d1f', '#5b6670'];
+const nf = (x, d = 2) => (typeof x !== 'number' || !isFinite(x)) ? '—' : x.toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = s => { s = String(s ?? '').trim().replace(/\s/g, ''); if (s.includes('.') && s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(',', '.'); return parseFloat(s); };
+const F = { n: nf, p: (x, d = 2) => nf(x * 100, d) + ' %', pp: (x, d = 2) => (x >= 0 ? '+' : '') + nf(x * 100, d) + ' pp', num };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function parseList(s) { const o = []; for (const t of String(s).trim().split(/[;\s]+/)) { if (!t) continue; const m = t.split('*'); const x = num(m[0]); const k = m[1] ? parseInt(m[1]) : 1; if (isNaN(x)) continue; for (let i = 0; i < Math.min(k, 500); i++) o.push(x); } return o; }
+const tex = (el, t) => { try { katex.render(t, el, { throwOnError: false, displayMode: false }); } catch (e) { el.textContent = t; } };
+const store = { get(k) { try { return JSON.parse(localStorage.getItem('fincorp:' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('fincorp:' + k, JSON.stringify(v)); } catch (e) { } }, del(k) { try { localStorage.removeItem('fincorp:' + k); } catch (e) { } } };
+const TITLES = { 1: 'Costo de capital', 2: 'WACC corporativo', 3: 'Criterios de inversión', 4: 'Valoración con apalancamiento', 5: 'Estructura de capital', 6: 'MM, HP y ME', 7: 'Política de pagos' };
+const QS = { 1: '¿Qué tasa exige el mercado por el riesgo de un proyecto?', 2: '¿Cuál es el WACC en pesos de un proyecto financiado desde el balance?', 3: '¿Cuándo crea valor un proyecto y qué criterio usar?', 4: '¿Cómo se valora con deuda: WACC, APV o flujo al patrimonio?', 5: '¿Importa la deuda? Impuestos, dificultades, agencia e información', 6: '¿Cuánto vale el escudo fiscal según la política de deuda?', 7: '¿Dividendo, recompra o retener el efectivo?' };
+
+document.querySelectorAll('.tx').forEach(el => tex(el, el.textContent));
+const pick = document.getElementById('pick'), map = document.getElementById('maprows');
+for (let c = 1; c <= 7; c++) {
+  const list = CALCS.filter(x => x.cls === c), og = document.createElement('optgroup'); og.label = c + ' · ' + TITLES[c];
+  list.forEach(x => { const o = document.createElement('option'); o.value = x.id; o.textContent = x.t; og.appendChild(o); }); pick.appendChild(og);
+  map.insertAdjacentHTML('beforeend', `<tr><td>${c}</td><td><a href="#clase-${c}">${TITLES[c]}</a></td><td>${QS[c]}</td><td>${list.length}</td></tr>`);
+  const host = document.querySelector(`.calcs[data-cls="${c}"]`);
+  host.innerHTML = `<h3>Calculadoras de la clase ${c}</h3><div class="chips" role="group" aria-label="Calculadoras">${list.map(x => `<button type="button" data-id="${x.id}" aria-pressed="false">${esc(x.t)}</button>`).join('')}</div><div class="calc"></div>`;
+  host.querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(b.dataset.id); history.replaceState(null, '', '#' + b.dataset.id); } });
+  show(list[0].id, true);
+}
+pick.addEventListener('change', () => { if (!pick.value) return; location.hash = pick.value; });
+function fromHash() { const h = location.hash.slice(1); const c = CALCS.find(x => x.id === h); if (c) { show(h); document.querySelector(`.calcs[data-cls="${c.cls}"]`).scrollIntoView(); } }
+window.addEventListener('hashchange', fromHash); if (location.hash) setTimeout(fromHash, 60);
+
+function defaults(c) { const o = {}; c.in.forEach(i => o[i[0]] = (typeof i[2] === 'number' && i[3] !== 'sel') ? String(i[2]).replace('.', ',') : String(i[2])); return o; }
+function show(id, quiet) {
+  const c = CALCS.find(x => x.id === id); if (!c) return;
+  const host = document.querySelector(`.calcs[data-cls="${c.cls}"]`), box = host.querySelector('.calc');
+  host.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+  const vals = Object.assign(defaults(c), store.get(id) || {});
+  const field = i => { const [k, l, d, u, opts] = i, v = esc(vals[k]); const idf = `${id}-${k}`;
+    if (u === 'sel') return `<div class="f"><label for="${idf}">${esc(l)}</label><div class="box"><select id="${idf}" data-k="${k}">${opts.map(([a, b]) => `<option value="${a}"${vals[k] === a ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></div></div>`;
+    if (u === 'rows') return `<div class="f wide"><label for="${idf}">${esc(l)}</label><textarea id="${idf}" data-k="${k}" spellcheck="false">${v}</textarea></div>`;
+    if (u === 'list') return `<div class="f wide"><label for="${idf}">${esc(l)}</label><div class="box"><input id="${idf}" data-k="${k}" value="${v}" autocomplete="off" spellcheck="false"></div></div>`;
+    return `<div class="f"><label for="${idf}">${esc(l)}</label><div class="box"><input id="${idf}" data-k="${k}" value="${v}" inputmode="decimal" autocomplete="off">${u === '%' ? '<span class="u">%</span>' : ''}</div></div>`; };
+  box.innerHTML = `<div class="ctop"><div><h4>${esc(c.t)}</h4><span class="tx"></span></div><div class="acts"><button type="button" data-a="reset">Restablecer ejemplo</button><button type="button" data-a="copy">Copiar resultado</button></div></div>
+  ${c.presets ? `<div class="pre"><span>Casos de la lectura:</span>${c.presets.map((p, i) => `<button type="button" data-p="${i}">${esc(p[0])}</button>`).join('')}</div>` : ''}
+  ${c.ex ? `<p class="ex">${esc(c.ex)}</p>` : ''}
+  <div class="cg"><form class="ins" onsubmit="return false">${c.in.map(field).join('')}</form><div class="out"></div></div><div class="more"></div>`;
+  tex(box.querySelector('.ctop .tx'), c.tex);
+  const form = box.querySelector('form');
+  const run = () => {
+    const raw = {}, v = {}; form.querySelectorAll('[data-k]').forEach(el => raw[el.dataset.k] = el.value);
+    c.in.forEach(([k, , , u]) => { const r = raw[k]; v[k] = u === '%' ? num(r) / 100 : u === 'list' ? parseList(r) : u === 'rows' ? r.split('\n').map(x => x.trim()).filter(Boolean).map(x => x.split(/\t|;/).map(s => s.trim())) : u === 'sel' ? r : num(r); });
+    store.set(id, raw);
+    const out = box.querySelector('.out'), more = box.querySelector('.more');
+    const bad = c.in.filter(([k, , , u]) => (u === undefined || u === '%') && !isFinite(v[k])).map(i => i[1]);
+    if (bad.length) { out.innerHTML = `<div class="res"><p class="err">Revise: ${bad.map(esc).join(', ')}</p></div>`; more.innerHTML = ''; return; }
+    let r; try { r = c.run(v, F); } catch (e) { out.innerHTML = `<div class="res"><p class="err">No se pudo calcular con estos datos.</p></div>`; more.innerHTML = ''; return; }
+    const main = r.res.find(x => x[2]) || r.res[0], rest = r.res.filter(x => x !== main);
+    out.innerHTML = `<div class="res"><div class="bigl">${esc(main[0])}</div><div class="big">${esc(main[1])}</div><div class="kv">${rest.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}</div>`;
+    const tbl = t => t ? `<div class="scroll tb"><table><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row => `<tr>${row.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    more.innerHTML = (r.steps && r.steps.filter(Boolean).length ? `<ol class="steps">${r.steps.filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : '') + tbl(r.table) + tbl(r.table2) + (r.chart ? `<div class="fig"><svg></svg></div><div class="leg"></div>` : '');
+    if (r.chart) chart(more.querySelector('.fig'), more.querySelector('.leg'), r.chart);
+    box._last = [main, ...rest].map(x => x[0] + ': ' + x[1]).join('\n') + (r.steps ? '\n' + r.steps.filter(Boolean).join('\n') : '');
+  };
+  let tm; form.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 120); });
+  form.addEventListener('change', run);
+  box.querySelector('.acts').addEventListener('click', e => { const a = e.target.dataset.a; if (a === 'reset') { store.del(id); show(id); } if (a === 'copy') { const b = e.target; navigator.clipboard.writeText(c.t + '\n' + (box._last || '')).then(() => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar resultado', 1400); }).catch(() => { b.textContent = 'No se pudo copiar'; }); } });
+  if (c.presets) box.querySelector('.pre').addEventListener('click', e => { const i = e.target.dataset.p; if (i === undefined) return; const p = c.presets[i][1]; Object.entries(p).forEach(([k, val]) => { const el = form.querySelector(`[data-k="${k}"]`); if (el) el.value = typeof val === 'number' ? String(val).replace('.', ',') : String(val); }); run(); });
+  run();
+  if (!quiet) box.scrollIntoView({ block: 'nearest' });
+}
+
+function chart(fig, leg, ch) {
+  const svg = fig.querySelector('svg');
+  const draw = () => {
+    const W = fig.clientWidth, H = fig.clientHeight; if (!W) return;
+    const all = ch.series.flatMap(s => s.p).filter(p => isFinite(p[1]));
+    let x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0])), y0 = Math.min(...all.map(p => p[1])), y1 = Math.max(...all.map(p => p[1]));
+    if (ch.yf !== 'p' || y0 < 0) y0 = Math.min(y0, 0); const pad = (y1 - y0) * 0.08 || 1; y1 += pad; if (y0 < 0) y0 -= pad;
+    const L = W < 520 ? 46 : 70, R = 12, T = 10, B = 30, sx = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R), sy = y => T + (y1 - y) / (y1 - y0 || 1) * (H - T - B);
+    const fx = x => ch.xf === 'p' ? nf(x * 100, 0) + ' %' : nf(x, 0), fy = y => ch.yf === 'p' ? nf(y * 100, 1) + ' %' : Math.abs(y) >= 1000 ? nf(y / 1000, 0) + 'k' : nf(y, Math.abs(y1 - y0) < 10 ? 1 : 0);
+    let g = ''; const n = W < 520 ? 3 : 5;
+    for (let i = 0; i <= n; i++) { const y = y0 + (y1 - y0) * i / n; g += `<line x1="${L}" x2="${W - R}" y1="${sy(y)}" y2="${sy(y)}" stroke="var(--rule)"/><text x="${L - 6}" y="${sy(y) + 4}" text-anchor="end" font-size="11" fill="var(--mut)">${fy(y)}</text>`; }
+    for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; g += `<text x="${sx(x)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--mut)">${fx(x)}</text>`; }
+    if (y0 < 0 && y1 > 0) g += `<line x1="${L}" x2="${W - R}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--ink)" stroke-width="1"/>`;
+    if (ch.vline !== undefined && ch.vline >= x0 && ch.vline <= x1) g += `<line x1="${sx(ch.vline)}" x2="${sx(ch.vline)}" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="4 4"/>`;
+    ch.series.forEach((s, i) => { const d = s.p.filter(p => isFinite(p[1])).map((p, j) => (j ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(Math.max(y0, Math.min(y1, p[1]))).toFixed(1)).join(''); g += `<path d="${d}" fill="none" stroke="${COLS[i % 4]}" stroke-width="2.4"/>`; });
+    svg.innerHTML = g;
+  };
+  leg.innerHTML = ch.series.map((s, i) => `<span><i style="background:${COLS[i % 4]}"></i>${esc(s.n)}</span>`).join('') + (ch.vline !== undefined ? '<span>-- valor elegido</span>' : '');
+  const ro = new ResizeObserver(draw); ro.observe(fig); draw();
+}
+const links = [...document.querySelectorAll('nav.cls a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = secs.indexOf(e.target); links.forEach((a, j) => a.classList.toggle('on', i === j)); } }), { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+}
+</script>
+</body>
+</html>
